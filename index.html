@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Réplica Prueba Inglés EB-I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column; sticky progress bar; domain sections with stimulus cards, then questions. */
+:root {
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #132033;
+  --muted: #566579;
+  --line: #d6dde7;
+  --accent: #1f5fbf;
+  --accent-soft: #e3edfb;
+  --good: #17744a;
+  --good-soft: #def3e8;
+  --bad: #b0322b;
+  --bad-soft: #fbe5e3;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+    --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+    --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+  --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+  --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.top { padding: 2rem 0 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .8rem; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 1rem; max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .85rem; }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--line); margin: 1rem calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
+  padding: .6rem max(16px, env(safe-area-inset-right, 0px)) .6rem max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.prog { flex: 1 1 160px; min-width: 0; }
+.prog-t { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: .25rem; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+button { font: inherit; cursor: pointer; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .55rem 1.1rem; font-weight: 600; }
+:root[data-theme="dark"] .btn { color: #0b1420; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0b1420; } }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:focus-visible, .opt input:focus-visible + .k { outline: 3px solid var(--accent); outline-offset: 2px; }
+.warn { font-size: .85rem; color: var(--bad); }
+section.dom { margin-top: 2.5rem; }
+.dom-h { display: flex; flex-direction: column; gap: .15rem; margin-bottom: 1rem; }
+.dom-h .code { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.dom-h h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.dom-h p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.group { margin-bottom: 1.6rem; }
+.stim { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .8rem; }
+.stim h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 .5rem; }
+.stim .passage { font-family: var(--font-text); font-size: 1.05rem; line-height: 1.65; white-space: pre-line; margin: 0; max-width: 65ch; }
+.audio { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.audio .st { font-size: .88rem; color: var(--muted); }
+.tr { margin-top: .8rem; border-top: 1px dashed var(--line); padding-top: .7rem; }
+.tr .passage { font-size: .98rem; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .7rem; }
+.q-stem { display: flex; gap: .7rem; margin: 0 0 .7rem; font-weight: 500; }
+.q-n { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; min-width: 1.8rem; }
+.opts { display: grid; gap: .4rem; }
+.opt { display: flex; gap: .7rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .k { flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.opt .t { min-width: 0; overflow-wrap: anywhere; }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .k { background: var(--accent); border-color: var(--accent); color: #fff; }
+.done .opt { cursor: default; }
+.done .opt:hover { border-color: var(--line); }
+.done .opt.sel { border-color: var(--line); background: transparent; }
+.done .opt.sel .k { background: transparent; color: var(--muted); border-color: var(--muted); }
+.done .opt.ok { border-color: var(--good); background: var(--good-soft); }
+.done .opt.ok .k { background: var(--good); border-color: var(--good); color: #fff; }
+.done .opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.done .opt.no .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+.exp { margin-top: .7rem; font-size: .92rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .6rem; }
+.exp b { color: var(--ink); }
+.res { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem; margin-top: 1.5rem; }
+.res h2 { font-family: var(--font-display); margin: 0 0 .2rem; font-size: 1.4rem; }
+.big { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.big small { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.dbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; margin-top: .9rem; font-size: .9rem; }
+.dbar .tr2 { grid-column: 1 / -1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.dbar .tr2 i { display: block; height: 100%; background: var(--accent); }
+.dbar span:last-of-type { font-variant-numeric: tabular-nums; font-weight: 600; }
+.res .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.hide-right .q.right { display: none; }
+.vp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; margin-top: 1.2rem; display: grid; gap: .4rem; }
+.vp label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.vp select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; min-width: 0; max-width: 100%; }
+.vp input[type=range] { width: 100%; accent-color: var(--accent); }
+.chk { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem !important; color: var(--ink) !important; font-weight: 500 !important; }
+.chk input { margin-top: .25rem; accent-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.vp-n { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); }
+.vp b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">ECEP · Réplica de la forma EB-I(24)</div>
+    <h1>Réplica de la prueba de Inglés EB-I</h1>
+    <p class="lead">60 preguntas cerradas con la misma estructura, el mismo tipo de textos y el mismo estilo de alternativas largas que la forma oficial EB-I(24). El contenido es nuevo. En la prueba real se dispone de 2 horas y 30 minutos; puedes activar el cronómetro para practicar con ese tiempo.</p>
+    <ul class="facts"><li>60 preguntas cerradas</li><li>17 de audio</li><li>2 h 30 min</li><li>Corrección al final</li></ul>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <div class="prog">
+        <div class="prog-t" id="progT">0 de 60 respondidas</div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </div>
+      <button class="btn ghost" id="timerBtn" type="button">Cronómetro 2:30:00</button>
+      <span class="warn" id="warn" hidden></span>
+      <button class="btn" id="finish" type="button">Finalizar y corregir</button>
+    </div>
+  </div>
+
+  <div id="resBox"></div>
+  <div id="vpBox"></div>
+  <main id="test"></main>
+  <p class="note">Material de práctica original que replica la estructura de la forma EB-I(24). Las preguntas, textos y audios son redacciones propias; no son los de la prueba oficial.</p>
+</div>
+
+<script>
+var DOMS = [
+  {n:1, name:"Listening", sub:"Preguntas 1 a 17 · 3 grabaciones. En la prueba real cada grabación se escucha una sola vez, y conviene leer las preguntas antes"},
+  {n:2, name:"Reading", sub:"Preguntas 18 a 34 · 3 textos, mezcla de auténticos y adaptados"},
+  {n:3, name:"Use of English", sub:"Preguntas 35 a 42 · Estructuras gramaticales"},
+  {n:4, name:"Teaching and Learning Scenarios", sub:"Preguntas 43 a 60 · Escenarios de enseñanza y aprendizaje del inglés como lengua extranjera"}
+];
+
+/* Each question: [stem, correct answer, [3 distractors], explanation (Spanish)] */
+var GROUPS = [
+{dom:1, kind:"audio", title:"Recording 1", mono:"The Concorde was designed to do something no passenger plane had done before: fly faster than sound. Britain and France began building it together in 1962, and the first test flight took place in 1969. However, the plane did not enter commercial service until 1976, when British Airways and Air France launched their first routes. Passengers could cross the Atlantic in under three and a half hours, but tickets cost several times more than a regular first-class seat. The jet also burned huge amounts of fuel, and the loud sonic boom it produced meant that it was banned from flying at supersonic speed over many countries. Only twenty aircraft were ever built. After a fatal accident near Paris in 2000 and a sharp fall in air travel after 2001, the Concorde managed to soldier on for just a few more years. The last passenger flight landed in 2003.",
+ qs:[
+ ["When did the Concorde enter commercial service?","1976",["1962","1969","2003"],"Dato explícito: ojo con las fechas distractoras. 1962 = inicio de la construcción; 1969 = primer vuelo de prueba; 2003 = último vuelo. Entró en servicio comercial en 1976."],
+ ["What reasons primarily ended the Concorde’s commercial career?","A fatal accident in 2000 and a sharp fall in air travel after 2001",["Engineering delays and an inexperienced workforce","Competition from cheaper aircraft built by American companies","The airlines’ bankruptcy and a damaged reputation in Europe"],"Lee bien qué pide la pregunta: lo que TERMINÓ su carrera. El audio dice ‘After a fatal accident… and a sharp fall in air travel after 2001…’. El costo y el estampido sónico son problemas previos."],
+ ["According to the recording, which alternative best matches the meaning of the sentence “THE CONCORDE MANAGED TO SOLDIER ON FOR JUST A FEW MORE YEARS”?","The Concorde was able to continue operating despite its difficulties for a few more years.",["The Concorde became a military aircraft that served the British and French air forces for a few more years.","The Concorde had to stop flying immediately after the accident and never carried passengers again.","The Concorde was replaced by an even faster plane after only a few years of service."],"‘Soldier on’ = seguir adelante pese a las dificultades, igual que ‘limp on’ en la prueba real: sobrevivir, no tener éxito."],
+ ["Which alternative is a suitable title for the recording?","The supersonic dream: the rise and fall of the Concorde",["From London to New York in an afternoon: the fastest crossing ever","How the sonic boom changed the airports of Europe and America","The tragedy of a single day in Paris"],"El título debe cubrir todo el audio (construcción, servicio, problemas y fin). Las demás toman un solo detalle."],
+ ["What is the communicative purpose of the recording?","To inform about the history of the Concorde",["To give an opinion about the airlines’ mistakes with the Concorde","To persuade people to travel on supersonic planes","To highlight the importance of faster air travel"],"Un relato histórico con fechas y datos = informar. No hay opinión ni intención de persuadir."]
+ ]},
+{dom:1, kind:"audio", title:"Recording 2", lines:[["Host","Good morning and welcome to Open Air. In the studio today, wildlife film-maker Inés Carrasco, whose documentary on Patagonian pumas has just won an award. Inés, congratulations."],["Inés","Thank you. It still feels a bit unreal."],["Host","You spent two winters filming. Did you work alone?"],["Inés","Not really. My camera assistant, Pablo, carried the heavy equipment through the snow and waited with me for days. To be honest, there is no way I could have captured those scenes without him. I will always be grateful to him."],["Host","What does it take to film a wild animal?"],["Inés","Patience, mostly. You sit in the same spot for hours, sometimes for weeks, and you try not to move. Then, when a puma finally appears, you have only a few seconds. It just comes to you, or it doesn’t."],["Host","Some producers choose to stage these moments. What do you think?"],["Inés","I would never do that. If you set up a scene, it is no longer nature, it is a performance. The best shots are the ones that nobody could plan. I suppose we simply got lucky, although you do have to be there to get lucky."],["Host","Wise words. Inés Carrasco, thank you."],["Inés","Thank you for having me."]],
+ qs:[
+ ["Which alternative best describes the interviewee’s feelings towards Pablo when mentioning her work in the snow?","Gratitude towards him for his help in the field",["Jealousy towards him because of his camera skills","Annoyance towards him because of his slowness","Admiration for his artistic talent as a film-maker"],"Cuidado con las alternativas atractivas por el tema. Ella dice ‘I could not have captured those scenes without him. I will always be grateful’: gratitud profesional."],
+ ["What does the phrase “IT JUST COMES TO YOU” refer to in the context of the recording?","The opportunity to film the animal appears by itself.",["The camera equipment works automatically.","The final script of the documentary is written alone.","The knowledge of animal behaviour is learned quickly."],"‘It’ retoma la aparición del puma, el momento que se filma: llega solo, no se puede forzar."],
+ ["What do the words “STAGE THESE MOMENTS” refer to in the context of the recording?","Arranging a scene artificially so that it looks natural",["Filming animals in a studio with trained actors","Selecting the best footage after the filming","Building a hide where the camera can wait"],"‘Stage’ = montar, fabricar una escena. Ella lo rechaza: ‘If you set up a scene, it is no longer nature’."],
+ ["How does the interviewee describe the work of filming a wild animal?","Waiting quietly for a long time for a few seconds of action",["Following the animals constantly across the mountains and the snow","Using very fast cameras that record several animals at the same time","Planning every shot carefully before arriving at the site"],"Dato explícito: ‘Patience, mostly. You sit in the same spot… you have only a few seconds’."],
+ ["Which alternative best summarizes the interviewee’s thoughts on filming wild animals?","That the best moments cannot be planned, but you must be present to capture them",["That filming animals is a matter of good equipment and technology","That the best films are those that organise every scene in advance","That filming animals depends only on luck and not on patience"],"Resumen: lo mejor no se planifica, pero hay que estar ahí (‘you do have to be there to get lucky’). La última opción es demasiado absoluta: ignora la paciencia."],
+ ["Which alternative best matches the communicative situation in which the recording takes place?","A conversational interview with a radio host",["A formal interview with a television producer","A promotional interview for a new camera","A casual conversation between two colleagues"],"Tipo de programa: fíjate en quién pregunta y en el formato. Un conductor (‘welcome to Open Air’) entrevista a una invitada en un estudio."]
+ ]},
+{dom:1, kind:"audio", title:"Recording 3", mono:"Despite its name, the Panama hat does not come from Panama. It is made in Ecuador, where weavers use the fibres of a palm called toquilla straw. So why Panama? In the 1840s and 1850s, thousands of travellers crossed Panama on their way to the California gold rush, and they bought the light hats from local sellers who had received them from Ecuador. The name stuck. The hat became even more famous in 1906, when President Theodore Roosevelt was photographed wearing one while visiting the construction of the Panama Canal. Making a fine hat is slow work: a master weaver can spend several months on a single piece, so top-quality hats can be very expensive. In 2012, UNESCO recognised the traditional toquilla straw weaving as part of humanity’s cultural heritage. Panama hats tend to fly off the shelves in summer, when people look for something light to protect them from the sun.",
+ qs:[
+ ["Why is the name Panama hat misleading?","Because the hat is made in Ecuador.",["Because the hat is made in the United States.","Because the hat is made in Panama.","Because the hat is made in Mexico."],"Dato explícito de apertura: ‘does not come from Panama. It is made in Ecuador’."],
+ ["How did the hat get its name?","Travellers going to California bought it from sellers in Panama.",["President Roosevelt gave it that name in 1906 when he visited the canal.","Weavers in Panama invented the technique many centuries ago.","The hat was named after the workers who built the Panama Canal."],"Causa explícita: los viajeros de la fiebre del oro compraban los sombreros en Panamá. Roosevelt solo lo hizo más famoso."],
+ ["In which year did UNESCO recognise the weaving of toquilla straw?","2012",["1906","1952","2018"],"Cifra explícita: fíjate a qué se refiere cada número. 1906 es el año de la foto de Roosevelt."],
+ ["According to the recording, which alternative best matches the meaning of the sentence “PANAMA HATS TEND TO FLY OFF THE SHELVES IN SUMMER”?","Panama hats tend to sell very quickly in summer.",["Panama hats tend to be cheaper in summer.","Panama hats tend to be lighter in summer.","Panama hats tend to be made faster in summer."],"‘Fly off the shelves’ = venderse muy rápido. La pista es ‘when people look for something light to protect them from the sun’."],
+ ["Who is the MOST LIKELY intended audience for this recording?","People interested in learning more about the history and features of the Panama hat",["People interested in learning more about Ecuadorian politics and economy","People interested in learning more about how to weave palm fibres by hand","People interested in learning more about the construction of the Panama Canal"],"Elige la opción que abarca todo el audio: historia + características. Las otras toman solo un detalle."],
+ ["This recording was mainly:","Informative",["Persuasive","Argumentative","Narrative"],"Explica datos y características: informativo. No hay postura que defender ni una historia con personajes."]
+ ]},
+
+{dom:2, kind:"text", title:"Reading 1", text:"Dear Jorge,\n\n1. I spoke with Camila, our practicum teacher from the university, a couple of days ago, and I thought I’d give you a heads-up about what she said, since you are her mentor teacher this semester. Camila really enjoys the classes and finds the students lovely, but I got the impression that she is feeling a little overwhelmed and unsure about what is expected of her. It seems she has been given plenty of freedom to plan her own lessons, which is common in our school. At her university, however, she was used to receiving detailed instructions for every activity, so this level of independence is proving quite intimidating.\n\n2. When I asked about her lesson plans, she explained that the school calendar was changed in April, and the units she had prepared no longer match the new dates. She doesn’t seem to understand why the changes were made. On top of that, she is still handing in reports to her university supervisor every week, so I can imagine she feels stretched.\n\n3. Looking ahead, I wonder whether you could offer her more guidance when she plans each unit, at least until she gets the hang of working on her own. I think she would also appreciate knowing how her lessons fit into the bigger picture of the English programme. Could you perhaps go over the yearly objectives with her at your next meeting? That way, she would have a clearer idea of the final goals, and so would you.\n\n4. I was also thinking that it would help to touch base with her regularly, just to be sure that she is up to date with any changes in the school calendar. In the meantime, I will write to her supervisor at the university to find out how aware they are of the deadlines we gave her, and whether her reports could be reviewed so that she does not feel pulled in two directions.\n\n5. Camila is an extremely responsible young teacher, and she is eager to contribute to our department. Personally, I think she has great potential and will become a real asset to the school if she is mentored properly. I would love to hear your thoughts and any suggestions you have on how we can support her better.\n\nBest regards,\nMarcela Fuentes\nHead of English Department",
+ qs:[
+ ["In Paragraph 4, line 1, what does the underlined expression “TOUCH BASE WITH HER” mean in the context of the text?","To contact her briefly to keep her up to date",["To visit her at the university every week","To give her a formal evaluation","To correct her lesson plans in detail"],"Touch base = ponerse en contacto brevemente, de manera periódica. El contexto: ‘to be sure that she is up to date’."],
+ ["In Paragraph 2, what does the text say about Camila?","She has not been able to adapt her plans to the changes in the school calendar.",["She has not been able to submit her weekly reports to the university on time.","She has not been able to understand what the students say.","She has not been able to attend the meetings with her supervisor."],"Párrafo 2: el calendario cambió y las unidades que preparó ya no coinciden con las nuevas fechas; no entiende por qué."],
+ ["In Paragraph 3, what is most important for Camila in her current work situation?","Camila needs more guidance when planning and a clearer view of how her lessons fit into the programme.",["Camila has to start planning all her units on her own so that she can move forward in the programme.","Camila needs to work completely unsupervised, as she feels overwhelmed by the instructions she receives.","Camila has to hand in all her university reports as soon as possible to avoid a bad evaluation."],"Párrafo 3: ‘offer her more guidance’ y ‘knowing how her lessons fit into the bigger picture’."],
+ ["In Paragraph 4, what is the writer’s MAIN CONCERN regarding Camila’s work?","Keeping her informed of changes to the school calendar",["Ensuring she hands in her reports earlier","Coordinating her tasks with Jorge’s own classes","Creating a checklist to keep track of her duties"],"Párrafo 4: lo primero que plantea es mantenerla al día de los cambios (‘touch base… up to date with any changes’)."],
+ ["In Paragraph 5, what is Marcela’s opinion about Camila?","Camila is a responsible and capable teacher who has great potential in the school.",["Camila can work independently but does not get along with the rest of the team.","Camila tends to be careless and relies on her mentor for absolutely everything.","Camila is enthusiastic but lacks experience in certain areas of teaching."],"Párrafo 5: ‘extremely responsible’, ‘great potential’, ‘a real asset’."],
+ ["What is the main purpose of Marcela writing to Jorge?","To inform him of the difficulties faced by a practicum teacher and offer assistance in dealing with them",["To express the idea that his mentoring style may not be appropriate for the new teacher","To request that he give Camila fewer classes during the semester","To give advice to Jorge on how to solve his problems with the school staff"],"Informa (heads-up) y ofrece ayuda. La opción amplia sobre ‘problemas con el personal’ no corresponde: el problema es con Camila."]
+ ]},
+{dom:2, kind:"text", title:"Reading 2 · Slow Fashion Is Not a Trend", text:"1. Sustainable. Ethical. Conscious. Sounds familiar? These are the labels you see on clothing tags in every shop window these days, and some of them are just marketing. But how does slow fashion fit into all of that?\n\n2. Slow fashion is an approach based on ethics and the belief that clothes should be made fairly, last for years and cause as little harm to the planet as possible. When people choose slow fashion, it is not because they are following a trend.\n\n3. People who follow slow fashion repair their clothes, swap with friends, buy second-hand and avoid brands that hide how their products are made. These habits have nothing to do with being fashionable.\n\n4. Where it can get confusing is that some brands copy the language of slow fashion to sell more, a practice usually called greenwashing. However, this is mostly about advertising and rarely changes how the clothes are produced.\n\n5. Slow fashion followers do not see a new, cheap T-shirt as a bargain, so not buying it is not a sacrifice. However, it is possible to buy only “green” products and still consume too much, which is not slow fashion at all.\n\n6. If you are thinking about changing your habits, first examine your motivations. Is it purely because you care about workers and the environment, or are there some wishes to look trendy underneath? There are loads of claims floating around about eco-friendly labels and, although some are reliable, a label alone does not prove that a garment is ethical. Buying new “sustainable” clothes does not guarantee a smaller footprint.\n\n7. If saving money or following the latest trend is the main reason to change, I encourage you to read about how clothes are produced first and decide what really matters to you.\n\n8. You are more likely to keep your new habits (and reduce more waste) if your choices are not driven by trends. Joining a repair workshop or a clothes-swap group can help to reaffirm them. Connecting with other people is important too.",
+ qs:[
+ ["According to the text, what is the main difference between slow fashion and following a trend?","Slow fashion involves a belief system about how clothes are made, while a trend is just about what is popular.",["Slow fashion involves a complete lifestyle change, while a trend is mainly about buying cheaper clothes.","Slow fashion and following a trend are the same thing, and there are no differences.","Slow fashion and following a trend both involve buying only certain brands."],"Párrafo 2: la moda lenta es un enfoque basado en la ética y en creencias sobre cómo se hace la ropa; no es seguir una tendencia."],
+ ["In Paragraph 5, lines 1-2, what does the sentence “SO NOT BUYING IT IS NOT A SACRIFICE” imply?","Followers do not see cheap fast fashion as something valuable, so they do not feel they are giving up anything.",["Followers firmly believe that everybody can live perfectly well without buying any new clothes at all.","Followers can also avoid many other products from their lifestyle, and not only cheap T-shirts.","Followers think that cheap T-shirts can play other important roles in people’s everyday lives."],"No ven la ropa barata como una ganga; por lo tanto, no comprarla no es una renuncia. Misma lógica que ‘not eating them is not a restriction’."],
+ ["What is MOST IMPORTANT when changing the way you buy clothes?","Being aware that slow fashion is about ethical and lasting choices, not about labels or trends",["Being aware that slow fashion assures a smaller environmental footprint for every garment","Being aware that slow fashion works well for people who want to save money on clothes","Being aware that slow fashion does not promote cheap clothing brands or fast production"],"Es la tesis del texto (el título). La opción sobre ‘asegura una huella menor’ es falsa: el texto dice que comprar ropa nueva ‘sustentable’ no lo garantiza."],
+ ["What is the importance of examining your motivations before choosing slow fashion?","To ensure that you are not purely motivated by a desire to look trendy",["To ensure that you are not exclusively led by a desire to save money","To ensure that you are not motivated by a desire to become famous","To ensure that you are not motivated by a desire to impress your friends"],"Párrafo 6: ‘Is it purely because you care… or are there some wishes to look trendy underneath?’. Ahorrar dinero se menciona después, como un motivo más débil, no como la pregunta central."],
+ ["Who is the MOST LIKELY intended audience for this text?","People who want to change the way they buy clothes but have some questions about it",["People who already follow slow fashion and want to learn more about it","People who are interested in finding the cheapest clothes on the market","People who do not believe in slow fashion and want to argue against it"],"Se dirige a quien está pensando en cambiar sus hábitos (‘If you are thinking about changing your habits…’)."],
+ ["What is the writer’s tone in the text?","Educational and informative",["Confrontational and argumentative","Humorous and playful","Emotional and sentimental"],"Explica, orienta y aconseja con calma: educativo e informativo."]
+ ]},
+{dom:2, kind:"text", title:"Reading 3 · The Best Books of 2026 (So Far)", text:"1. It’s that time of year: the beach-reading season is just around the corner, the big literary prizes feel both far away and already decided, and bookshops are full of tables piled with new titles. 2026 has already brought a good number of small-press, carefully written PAGE-TURNERS, many of them in translation, along with a few curious novels from the big publishers.\n\n2. Salt Flats: It may not have made the prize shortlists, but Valentina Ríos’s debut novel about a lonely teenager in the Atacama is a quiet gem. Written in spare, sunlit sentences, it follows Marta, who is sent away for a year to live with her grandmother, a former mine cook, and her uncle Tadeo. The family lost a son in the mines decades ago, and the book’s gentle pleasures come from the way the three of them slowly learn to speak about it, with Marta, neglected in her busy city home, flourishing under the attention she has always wanted. —L.M.\n\n3. The Clockmaker’s Apprentice: Henrik Dahl’s latest is another of the warm-hearted fantasies he writes so well, a quest about a boy who must repair the great clock that stops time in a mountain town. But despite a mysterious stranger and a talking raven, the novel is a more thoughtful tale than it first appears, ONE that asks what it means to grow up when the future feels uncertain. Leo and his companion, Mira, a wry baker who is, funnily enough, turned into a clockwork fox for most of the story, travel from village to village searching for missing gears, as if mending something much bigger than a clock. It is a charming book that earns its sadness as well as its bursts of hope. —L.M.\n\n4. Night Shift: This cleverly structured essay collection by Amina Okoye takes place almost entirely within a single hospital building, which provides not only the setting but also the shape of the book. Each essay climbs one floor, from the emergency room to the roof garden, and each can be read as a glimpse of the author’s own doubts about her career, or as a hopeful vision of what care could look like as she slowly learns to trust others. —R.P.",
+ qs:[
+ ["In Paragraph 1, line 4, what does the writer imply by “PAGE-TURNERS”?","Gripping books that are hard to put down",["Very long books with many pages","Books that have won literary prizes","Books that are tedious to read"],"Page-turner = libro tan atrapante que no puedes dejar de leerlo. Equivale a ‘cinematic stunners’ en la prueba real: una valoración positiva."],
+ ["In Paragraph 2, what could be an alternative title for the book Salt Flats?","A Desert Home: A Story of Loneliness and Belonging",["Gold in the Mines: A Tale of Hidden Treasure","City Lights: A Winter Journey of Adventure","The Great Journey: A Family Searching for Fortune"],"Una niña descuidada (neglected) que florece con la atención de su familia en el desierto. Las demás opciones inventan tesoros, invierno o aventura que el texto no menciona."],
+ ["In Paragraph 3, line 3, what does the word “ONE” refer to?","The novel, described as a thoughtful tale",["The talking raven","The boy, Leo","The mountain town"],"‘…is a more thoughtful tale than it first appears, ONE that asks…’: ‘one’ retoma ‘tale’, es decir, la novela."],
+ ["In Paragraph 4, what is the purpose of portraying a hospital building in Night Shift?","To create a setting that also gives structure to the essays and reflects the author’s doubts and hopes",["To establish the relationship between the author and a doctor who works in the emergency room","To show that people always move forward in their careers despite their doubts and difficulties","To describe the daily life of the hospital staff and patients in great detail"],"El edificio da el escenario Y la estructura del libro (cada ensayo sube un piso) y se lee como un vistazo a las dudas y esperanzas de la autora."],
+ ["Who is the MOST LIKELY intended audience for this type of text?","People who are looking for independent and translated books",["People who only read the latest prize-winning novels","People who are interested in romantic and fantasy novels","People who usually read popular bestsellers from big publishers"],"El texto habla de libros de editoriales pequeñas, muchos traducidos: se dirige a quien busca algo independiente."]
+ ]},
+
+{dom:3, kind:"none", title:"Use of English", qs:[
+ ["Which of the following is the best paraphrase of the sentence? “She doesn’t have enough money to buy the tickets.”","She cannot afford to buy the tickets.",["She cannot afford buying the tickets.","She cannot expect to buy the tickets.","She cannot think buying the tickets."],"Afford + TO + infinitivo."],
+ ["Which set of verbs best completes the sentence? “Salt is obtained by ______ sea water in the sun ______ the salt crystals.”","evaporating / to collect",["evaporate / collecting","to evaporate / collecting","evaporate / to collect"],"Después de una preposición (by) va -ING; para expresar propósito, TO + infinitivo."],
+ ["Which of the following alternatives best completes the sentence? “The tickets sold out in an hour. We ______ them online last week.”","should have bought",["should buy","must buy","might buy"],"Should (not) have + participio = arrepentimiento o crítica sobre el pasado."],
+ ["Which of the following alternatives puts an emphasis on the action and object rather than the subject?","The bridge was repaired last month.",["The workers repaired the bridge last month.","She told the workers to repair the bridge.","The mayor said: “We will repair the bridge.”"],"Voz pasiva: pone el énfasis en la acción y el objeto, no en quien la realiza."],
+ ["What are the GRAMMATICAL FUNCTIONS of the words in bold? “The mayor handed **the winners** **their medals** **during the ceremony**.”","Indirect Object / Direct Object / Adverbial of time",["Direct Object / Indirect Object / Adverbial of place","Indirect Object / Direct Object / Adverbial of manner","Subject / Direct Object / Adverbial of time"],"Handed WHAT? Their medals (objeto directo). Handed TO WHOM? The winners (objeto indirecto). Cuándo: during the ceremony."],
+ ["Which linking word best suits the sentence below? “The tour includes breakfast and lunch. ______, guests receive a free map of the city.”","In addition",["However","Although","Instead"],"‘In addition’ es un conector de ADICIÓN. However = contraste; although = concesión y necesita una cláusula."],
+ ["Which set of phrasal verbs best suits the sentence below? “My neighbour loves to ______ his new motorbike, so yesterday we ended up ______ to him from the window to turn it off.”","show off / calling out",["show up / calling in","show in / calling off","show round / calling for"],"Show off = presumir. Call out = llamar a gritos. Además: end up + -ing."],
+ ["What parts of speech can the words in bold be classified into? “She works **hard**. It is a **hard** job.”","Adverb / Adjective",["Adverb / Adverb","Adjective / Adverb","Adjective / Adjective"],"En ‘works hard’, hard modifica al verbo: adverbio (con la misma forma que el adjetivo). En ‘a hard job’ modifica al sustantivo: adjetivo."]
+ ]},
+
+{dom:4, kind:"none", title:"Teaching and Learning Scenarios", qs:[
+ ["Learners describe a picture of a kitchen by writing short sentences. Then they orally present their description. The teacher notices that most learners struggle with the pronunciation of fridge, knife, cupboard, microwave and bowl. Which of the following teacher responses considers making pronunciation mistakes as a learning opportunity?","“In pairs, listen to the recording and repeat the words aloud. Sofía and Matías will be your coaches for pronunciation because they did an excellent job today.”",["“I can’t believe you still pronounce these words so badly! We have already practised them many times and you never improve. Everyone else has understood already.”","“Look at the pictures and the vocabulary on your worksheet. Now read the words on the list silently, without saying anything. Then we will move on to the next unit.”","“You obviously did not study at home! Sit down and think about what you need to do to improve your pronunciation. I do not want to hear this again next week.”"],"Práctica significativa con apoyo de pares (monitores). Leer en silencio no practica la pronunciación, y las otras dos castigan el error."],
+ ["According to the national curriculum, the purpose of learning English is to communicate in a meaningful and contextualised way, integrating the four language skills (listening, reading, speaking and writing). Which activity sequence is MOST consistent with this purpose?","Learners watch a short video of a street market and act out what they see. They then read the vendors’ signs and underline key words. Finally, they write and role-play a short dialogue using the target vocabulary.",["Learners are presented with a grammar structure and then drill it repeatedly as a class. Finally, they create and present a dialogue using the structure in front of their classmates.","Learners read a long text about hobbies and answer multiple-choice questions about it. They then write sentences about the hobbies described and finally read them aloud to the class.","Learners listen to a conversation between two friends and take notes on the key words they hear. Then they write sentences to create a new dialogue using the vocabulary from their notes."],"Es la única con las cuatro habilidades (escuchar, leer, escribir y hablar). A y D no tienen lectura; B no tiene escucha."],
+ ["The teacher tells a story about a birthday party using flashcards and writes some key words about food on the board. The teacher also models how to invite someone. In groups, learners plan a birthday party for a character by choosing food, decorations and music. They then report their choices to the class and explain their reasons. Finally, the teacher hands out a worksheet with a fill-in-the-gap activity on food vocabulary. What type of language activity has this teacher done?","This is task-based learning consisting of a pre-task, the planning, executing and reporting of a main task, and a language focus post-task.",["This is an information-gap activity in which learners take turns to complete the information that is missing.","This is task-based learning in which the teacher allows free communicative practice at the beginning to correct the use of food vocabulary.","This is a functional approach activity in which learners essentially practise how to plan a party to reinforce their organisation skills."],"Etapas del TBL (Willis): pre-task (flashcards, modelado), task cycle (tarea, planificación, informe) y language focus (hoja de completar)."],
+ ["Which of the following activity sequences DOES NOT follow the pre, while and post scheme?","Learners receive a list of typical hobbies in Chile and translate them into Spanish. They then listen and repeat the list. After that, the teacher reads the hobbies aloud and learners mime them. Finally, learners listen to a recording of a boy describing his hobbies and tick the ones they hear.",["Learners see pictures of hobbies and discuss them. They then listen to a recording of a boy describing his favourite hobby and draw it. After that, they underline the phrases used in the script to describe the hobby. Finally, they write sentences about their own hobby following a prompt.","Learners brainstorm vocabulary about free time as a class. They then listen to a recording of a boy describing his favourite hobby and complete a worksheet with multiple-choice and True/False items. Finally, they write sentences about their own hobby following a prompt.","Learners watch a video about hobbies and brainstorm vocabulary on the board. They then listen to a recording of a boy describing his favourite hobby and tick the picture that matches it on a worksheet. Finally, following a prompt, they write sentences about their favourite hobby."],"En la alternativa correcta el audio llega recién al final y no hay post-listening: todo lo anterior es práctica de vocabulario (traducir, repetir, mimar), no pre-listening."],
+ ["The teacher plans a lesson on pets and parts of the body following the pre, while and post scheme. First, he uses pictures for learners to identify each animal and body part. Second, he asks learners to draw an imaginary pet and present it orally in small groups. Then the teacher models the presentation in front of the class: “My pet is a cat. It has long ears and a short tail.” Finally, learners write sentences to describe their drawings. However, he is not totally convinced of the activity sequence. What do you think of his lesson sequence?","The teacher needs some help because the order of activities was wrong: the modelling should come before the learners present, so he did not follow the pre, while and post scheme accordingly.",["The activity sequence was correct. His four activities were accurately sequenced according to the pre, while and post scheme, so he does not need to change anything.","The teacher needs some help because the lesson sequence is incomplete. He did pre-stage activities only, since there are no while or post-stage activities in his plan.","The teacher needs some help because the lesson sequence is incomplete. He did post-stage activities only, since there are no pre or while-stage activities in his plan."],"El modelado del profesor debe ir ANTES de que los alumnos presenten."],
+ ["The teacher wants learners to give an oral presentation about a place in Chile they would like to visit. They should say where it is, what you can do there, who they would go with and why they want to go. However, she is unsure how to support them, considering that this is their first oral presentation. Which of the following strategies would best scaffold learners to complete the task?","The teacher asks learners to fill in an information chart about the chosen place. Then they complete a presentation template and, while they practise, she gives individual feedback about their pronunciation.",["The teacher shows a video of a place, then asks learners to drill the vocabulary and tick the words they mispronounce. Finally, they have to draw the vocabulary.","The teacher asks learners to read a travel brochure and answer True/False items. After that, learners create mind maps about the text following a prompt.","The teacher gives learners a list of key words about places and shows them how to use the dictionary. Then she asks them to drill the list and tick the words they mispronounce."],"Andamiaje: organizar el contenido (tabla), la estructura (plantilla) y dar feedback durante la práctica. Las demás no preparan la presentación."],
+ ["Learners write: “I assist to English classes every Tuesday.” They mean “I attend English classes every Tuesday.” Which type of Spanish interference is taking place here?","Semantic interference",["Syntactic interference","Morphological interference","Orthographic interference"],"Se transfiere el SIGNIFICADO de ‘asistir’ a una palabra inglesa parecida (falso cognado), igual que ‘brothers’ por hermanos y hermanas."],
+ ["Learners need to write a description of their friends. These are some of the sentences they write: “My friend is a student very good and has hair long.” Which type of Spanish interference is taking place here?","Syntactic interference",["Morphological interference","Pronunciation interference","Orthographic interference"],"El orden sustantivo-adjetivo del español (‘pelo largo’, ‘estudiante muy bueno’) = interferencia sintáctica."],
+ ["The teacher presents a mind map of a fictional character including age and hobbies, and learners discuss their own hobbies. Then, learners listen to a dialogue in which two children exchange their names, ages and hobbies, and complete a chart. After that, learners read the dialogue script and underline expressions related to hobbies. Then, the teacher asks learners to create their own imaginary character and write sentences about it. Finally, they survey their classmates about their imaginary characters by completing a chart. What type of lesson is this?","This is an integrated-skill lesson in which learners practise speaking, listening, reading, writing and speaking again.",["This is a listening and reading lesson in which learners practise both receptive skills only.","This is a task-based lesson in which learners prepare a poster on their classmates’ imaginary characters.","This is a project-based lesson in which learners work on a project about their favourite fictional characters."],"Sigue el orden de habilidades de la secuencia: hablar, escuchar, leer, escribir y hablar otra vez."],
+ ["The teacher wants learners to listen to and understand a short story that has a repeated phrase. Which alternative IS NOT an assessment indicator for the teacher’s lesson aim?","The learner reads the story and underlines the repeated phrase.",["The learner raises a card every time they hear the repeated phrase.","The learner orders pictures according to the story they hear.","The learner mimes the actions of the story they hear."],"Truco de siempre: la alternativa que cambia de habilidad. El objetivo es auditivo y B pide leer."],
+ ["The teacher wants learners to react to a short article they have read on recycling by connecting it with their personal experiences. Which set of assessment indicators tightly aligns with the teacher’s lesson aim?","Learners draw and provide short answers to questions about what they recycle at home or at school.",["Learners draw and imitate the pronunciation of vocabulary related to recycling.","Learners count from one to ten and clap every time they see a recycling bin in the school.","Learners repeat the words from the article, imitate the sound of a bin and skip rope."],"Reaccionar + conexión personal (lo que reciclan en su casa o colegio)."],
+ ["The teacher wants learners to identify English sounds that may interfere with comprehension, particularly the difference between /iː/ and /ɪ/ (sheep and ship). Which set of assessment indicators tightly aligns with the teacher’s purpose?","Learners raise a green card when they hear sheep and a red card when they hear ship.",["Learners write words with the letters ee, copy them and imitate the pronunciation.","Learners mime the rhyme they have listened to in a chant presented by the teacher.","Learners sing and dance to an action song that contains the /ɪ/ sound."],"Discriminación auditiva de dos sonidos: una respuesta distinta para cada uno."],
+ ["The teacher has organised interviews with learners in groups of three. In the first part, each group is shown a picture of a school festival and describes at least five elements they observe in it. The teacher wants to emphasise the correct use of festival vocabulary. In the second part, the group answers two questions about their preferences. What is the best indicator and assessment tool for this task?","To describe a festival and talk about preferences using a rating scale (Very good / Good / Needs improvement / Weak)",["To identify festival items and describe their features using a checklist (Yes / No) for the whole group","To talk about festivals and their own preferences using a holistic rubric with one final score","To recognise festival items and name preferences using a checklist (Yes / No) for each learner"],"El indicador debe tener las dos partes de la tarea (describir + preferencias) y una escala que gradúa el desempeño. ‘Identify’ y ‘recognise’ son receptivos; la tarea es oral."],
+ ["In groups of four, learners create a weather map of a region of Chile using materials such as plasticine, watercolour and tempera, according to a brief text. They identify weather vocabulary from the text, discuss the reading and plan the map according to what they have read. When they finish, they present the map with the text next to it in the school hallway. The teacher also wants to assess learners’ collaborative skills. Which assessment indicators best fit the task?","Recognise the weather features and rate group members’ participation during the entire process.",["Recognise the weather vocabulary, use correct grammar and rate group members’ punctuality.","Name at least two weather features, use correct pronunciation and rate group members’ use of grammar.","Recognise one weather feature, use correct spelling and rate group members’ talking time."],"Comprensión del texto + colaboración (participación). Gramática, puntualidad o tiempo de habla no son colaboración."],
+ ["The teacher assigns learners a dialogue to practise in pairs and then act out in front of another pair. The teacher wants learners to assess the other pair’s performance for the first time. Part of the dialogue: A: Good morning, what is your name? B: Hello, my name is Constanza. What is your name? A: My name is Esteban. How old are you? B: I am 8 years old. What about you? What is the MOST APPROPRIATE assessment tool for this scenario and the one that provides the MOST FEEDBACK to learners?","A peer-assessment analytic rubric",["A peer-assessment holistic rubric","A self-assessment checklist","A self-assessment analytic rubric"],"Si evalúa otro alumno, es coevaluación. La rúbrica analítica da más feedback porque evalúa cada criterio; la holística da un solo puntaje."],
+ ["The teacher uses a rubric that has three performance levels (Achieved / Partially achieved / Unachieved) and these assessment indicators: i. Able to match animal words they hear with pictures. ii. Able to identify habitats with the corresponding image. iii. Able to identify the number of animals from 1 to 20. Which assessment task best fits the rubric described above?","Learners get pictures of animals and habitats, and the teacher reads aloud sentences such as: There are twelve penguins on the ice. I can see eight monkeys in the jungle. Learners tick the picture the teacher describes and match the pictures with the correct numbers.",["Learners get pictures of animals and habitats, and the teacher reads aloud sentences such as: Penguins live on the ice. Monkeys live in the jungle. Learners tick the picture the teacher describes and put the pictures in the order in which they hear them.","Learners get a worksheet with pictures and a short sentence below each picture (Penguins live on the ice, etc.) and put them in order of preference. They write the number of animals next to each picture.","Learners first watch a video about animals. They then get a worksheet with pictures and short sentences, put them in order according to their favourite animal and read each sentence aloud from the picture to the teacher."],"Solo A cubre los tres indicadores y en forma auditiva. B no incluye los números; C y D cambian a lectura y producción."],
+ ["The teacher wants to provide effective feedback for learners to identify their next learning steps to improve their work. Which of these responses is the most appropriate for what the teacher wants to achieve?","“That is a good description! I can see you have thought carefully about the main character and her personality comes through. Just check again the meaning of some words for the physical features. You may use a dictionary for that.”",["“Good job! You just need to practise more because sometimes it is hard to understand you. Many classmates have the same problem. Consider using an online translator. Keep trying and you will get there.”","“I loved what you did! Your drawings are beautiful and your handwriting is lovely. Have you ever thought about illustrating a book? We could publish it on the school website. You should be proud of that.”","“Your poster was fine, but it is so untidy and messy. There are also spelling and grammar mistakes. Compare your work with Ignacio, who did an outstanding job. Ask him which tools he used.”"],"Logro específico + qué revisar + cómo hacerlo. D compara con un compañero (nunca); A es vaga; B elogia aspectos que no son el objetivo."],
+ ["Every time learners present a dialogue, the teacher makes comments such as “You did a nice job, but your voice is too low and you made lots of grammar mistakes!” The teacher feels that learners do not pay attention to feedback and do not improve. Why do you think this type of feedback is not effective?","This feedback focuses on more than one aspect of learning and does not tell learners what specifically they need to improve and how.",["This feedback is too subjective and affects the objectivity of the assessment because it is based only on opinions.","There is nothing wrong with this type of feedback because it guides learners on what they have to improve.","This feedback should not just be oral. Feedback needs to be written as well, so learners do not forget it."],"Es la idea más repetida de todas las pruebas: el feedback debe ser específico y accionable. Los comentarios genéricos no le dicen al alumno qué cambiar ni cómo."]
+ ]}
+];
+
+/* ---------- build question list ---------- */
+var ALL = [], n = 0;
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+GROUPS.forEach(function(g){
+  g.items = g.qs.map(function(q){
+    n++;
+    var r = rng(n * 7919 + 13), opts = [q[1]].concat(q[2]);
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+    var item = {id:n, dom:g.dom, stem:q[0], opts:opts, correct:opts.indexOf(q[1]), exp:q[3]};
+    ALL.push(item); return item;
+  });
+});
+
+var KEY = "ecep-ingles-replica-v1";
+var answers = {}, finished = false;
+try { var s = localStorage.getItem(KEY); if (s) answers = JSON.parse(s) || {}; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var LET = ["A","B","C","D"];
+
+/* ---------- audio ---------- */
+var token = 0, canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+var pref = {voice:"auto", rate:0.9, once:false}, played = {};
+try { var ps = localStorage.getItem("ecep-audio-pref"); if (ps) pref = Object.assign(pref, JSON.parse(ps)); } catch (e) {}
+function savePref(){ try { localStorage.setItem("ecep-audio-pref", JSON.stringify(pref)); } catch (e) {} }
+function enVoices(){
+  var vs = []; try { vs = window.speechSynthesis.getVoices(); } catch (e) {}
+  return vs.filter(function(v){ return /^en([-_]|$)/i.test(v.lang); });
+}
+function vScore(v){
+  var s = 0, n = v.name;
+  if (/natural|neural|online|premium|enhanced/i.test(n)) s += 60;
+  if (/google/i.test(n)) s += 35;
+  if (/^(samantha|ava|allison|serena|daniel|karen|moira|tessa|alex|aria|jenny|guy|davis|sonia|ryan)/i.test(n.replace(/^microsoft\s+/i, ""))) s += 25;
+  if (/en[-_]US/i.test(v.lang)) s += 12; else if (/en[-_](GB|AU|IE|ZA)/i.test(v.lang)) s += 6;
+  if (!v.localService) s += 5;
+  if (/espeak|compact|novelty|bad news|bubbles|cellos|zarvox|trinoids|whisper|wobble|boing|bells|organ|albert|fred|junior|kathy|ralph|superstar/i.test(n)) s -= 80;
+  return s;
+}
+function ranked(){ return enVoices().slice().sort(function(a, b){ return vScore(b) - vScore(a); }); }
+function pickVoices(){
+  var r = ranked(); if (!r.length) return [null, null];
+  var first = r[0], chosen = null;
+  if (pref.voice !== "auto") { chosen = r.filter(function(v){ return v.name === pref.voice; })[0] || null; }
+  if (chosen) return [chosen, chosen];
+  var second = r.filter(function(v){ return v !== first && v.lang === first.lang; })[0] || first;
+  return [first, second];
+}
+function buildPanel(){
+  var box = document.getElementById("vpBox"); if (!box || !canSpeak) return;
+  var r = ranked(), cur = pref.voice;
+  var h = '<div class="vp"><label for="voiceSel">Voz del audio</label><select id="voiceSel"><option value="auto">Automática (la mejor disponible)</option>';
+  r.forEach(function(v){ h += '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; });
+  h += '</select><label for="rateSel">Velocidad <b id="rateV">' + pref.rate.toFixed(2) + '×</b></label><input type="range" id="rateSel" min="0.6" max="1.2" step="0.05" value="' + pref.rate + '"><label class="chk" for="onceSel"><input type="checkbox" id="onceSel"' + (pref.once ? ' checked' : '') + '> Modo examen: escuchar cada audio una sola vez (como en la prueba real)</label><p class="vp-n">Si la voz suena robótica, elige otra de la lista. En Edge suelen estar las voces “Natural” y en Chrome las de Google; en iPhone y Mac, Samantha o Daniel.</p></div>';
+  box.innerHTML = h;
+  document.getElementById("voiceSel").addEventListener("change", function(){ pref.voice = this.value; savePref(); });
+  document.getElementById("onceSel").addEventListener("change", function(){ pref.once = this.checked; savePref(); if (!pref.once) { document.querySelectorAll("[data-play]").forEach(function(b){ b.disabled = false; }); } });
+  document.getElementById("rateSel").addEventListener("input", function(){ pref.rate = +this.value; document.getElementById("rateV").textContent = pref.rate.toFixed(2) + "×"; savePref(); });
+}
+function linesOf(g){
+  if (g.lines) return g.lines;
+  return g.mono.split(/(?<=[.!?])\s+/).map(function(t){ return ["Speaker", t]; });
+}
+function setStatus(id, txt){ var el = document.getElementById("st" + id); if (el) el.textContent = txt; }
+function stopAudio(){ token++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } document.querySelectorAll(".audio .st").forEach(function(e){ e.textContent = ""; }); }
+function playAudio(gi){
+  if (!canSpeak) return;
+  if (pref.once && played[gi]) return;
+  stopAudio();
+  played[gi] = true;
+  if (pref.once) { var pb = document.querySelector('[data-play="' + gi + '"]'); if (pb) pb.disabled = true; }
+  var my = token, ls = linesOf(GROUPS[gi]), names = [], i = 0, vs = pickVoices();
+  setStatus(gi, "Reproduciendo…");
+  function next(){
+    if (my !== token) return;
+    if (i >= ls.length) { setStatus(gi, "Audio terminado. Puedes volver a escucharlo."); return; }
+    var l = ls[i++], k = names.indexOf(l[0]); if (k < 0) { names.push(l[0]); k = names.length - 1; }
+    var u = new SpeechSynthesisUtterance(l[1]); u.lang = "en-US"; u.rate = pref.rate; u.volume = 1;
+    var v = vs[k % 2]; if (v) { u.voice = v; u.lang = v.lang; }
+    u.pitch = (names.length > 1 && vs[0] === vs[1]) ? (k % 2 ? 0.8 : 1.05) : 1;
+    u.onend = function(){ setTimeout(next, 450); };
+    u.onerror = function(ev){ if (my === token && ev.error !== "interrupted" && ev.error !== "canceled") setStatus(gi, "No se pudo reproducir el audio. Prueba otra voz."); };
+    try { window.speechSynthesis.speak(u); } catch (e) { setStatus(gi, "No se pudo reproducir el audio."); }
+  }
+  next();
+}
+function transcript(g){
+  if (g.lines) return g.lines.map(function(l){ return l[0] + ": " + l[1]; }).join("\n");
+  return g.mono;
+}
+
+/* ---------- render ---------- */
+var testEl = document.getElementById("test");
+function render(){
+  var html = "";
+  DOMS.forEach(function(d){
+    html += '<section class="dom"><div class="dom-h"><span class="code">Sección ' + d.n + '</span><h2>' + esc(d.name) + '</h2><p>' + esc(d.sub) + '</p></div>';
+    GROUPS.forEach(function(g, gi){
+      if (g.dom !== d.n) return;
+      html += '<div class="group">';
+      if (g.kind === "text") html += '<div class="stim"><h3>' + esc(g.title) + '</h3><p class="passage">' + esc(g.text) + '</p></div>';
+      if (g.kind === "audio") {
+        html += '<div class="stim"><h3>' + esc(g.title) + '</h3><div class="audio">';
+        if (canSpeak) html += '<button class="btn ghost" type="button" data-play="' + gi + '">▶ Escuchar audio</button><button class="btn ghost" type="button" data-stop="1">Detener</button>';
+        else html += '<span class="st">Tu navegador no puede reproducir audio. Lee la transcripción al finalizar.</span>';
+        html += '<span class="st" id="st' + gi + '" aria-live="polite"></span></div>';
+        html += '<div class="tr" id="tr' + gi + '" hidden><b>Transcript</b><p class="passage">' + esc(transcript(g)) + '</p></div></div>';
+      }
+      if (g.kind === "none") html += '<div class="stim" style="padding:.6rem 1.2rem"><h3 style="margin:0">' + esc(g.title) + '</h3></div>';
+      g.items.forEach(function(q){
+        html += '<div class="q" id="q' + q.id + '"><p class="q-stem"><span class="q-n">' + q.id + '.</span><span>' + esc(q.stem) + '</span></p><div class="opts" role="radiogroup">';
+        q.opts.forEach(function(o, k){
+          html += '<label class="opt" data-k="' + k + '"><input type="radio" name="q' + q.id + '" value="' + k + '"><span class="k">' + LET[k] + '</span><span class="t">' + esc(o) + '</span></label>';
+        });
+        html += '</div><div class="exp" hidden></div></div>';
+      });
+      html += '</div>';
+    });
+    html += '</section>';
+  });
+  testEl.innerHTML = html;
+  ALL.forEach(function(q){
+    var a = answers[q.id];
+    if (a !== undefined) { var inp = testEl.querySelector('input[name="q' + q.id + '"][value="' + a + '"]'); if (inp) { inp.checked = true; inp.parentNode.classList.add("sel"); } }
+  });
+  updateProgress();
+}
+testEl.addEventListener("change", function(e){
+  var t = e.target; if (t.type !== "radio" || finished) return;
+  var id = +t.name.slice(1);
+  answers[id] = +t.value; save();
+  testEl.querySelectorAll('input[name="' + t.name + '"]').forEach(function(i){ i.parentNode.classList.toggle("sel", i.checked); });
+  updateProgress();
+});
+testEl.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-play")) playAudio(+b.getAttribute("data-play"));
+  if (b.hasAttribute("data-stop")) stopAudio();
+});
+
+var warnEl = document.getElementById("warn"), finishEl = document.getElementById("finish"), confirming = false;
+function updateProgress(){
+  var c = Object.keys(answers).length;
+  document.getElementById("progT").textContent = c + " de " + ALL.length + " respondidas";
+  document.getElementById("fill").style.width = (c / ALL.length * 100) + "%";
+  if (confirming) { confirming = false; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir"; }
+}
+finishEl.addEventListener("click", function(){
+  if (finished) { reset(); return; }
+  var missing = ALL.length - Object.keys(answers).length;
+  if (missing > 0 && !confirming) {
+    confirming = true; warnEl.hidden = false; warnEl.textContent = "Te faltan " + missing + ". ¿Corregir igual?";
+    finishEl.textContent = "Sí, corregir"; return;
+  }
+  finish();
+});
+
+function finish(){
+  finished = true; stopAudio(); stopTimer(); confirming = false; warnEl.hidden = true;
+  var score = 0, byDom = {};
+  DOMS.forEach(function(d){ byDom[d.n] = {ok:0, tot:0}; });
+  ALL.forEach(function(q){
+    var el = document.getElementById("q" + q.id), a = answers[q.id], right = a === q.correct;
+    byDom[q.dom].tot++; if (right) { score++; byDom[q.dom].ok++; }
+    el.classList.add(right ? "right" : "wrong");
+    el.querySelectorAll(".opt").forEach(function(o){
+      var k = +o.getAttribute("data-k"); o.querySelector("input").disabled = true;
+      if (k === q.correct) o.classList.add("ok"); else if (k === a) o.classList.add("no");
+    });
+    var ex = el.querySelector(".exp"); ex.hidden = false;
+    ex.innerHTML = (a === undefined ? "<b>Sin responder.</b> " : right ? "<b>Correcta.</b> " : "<b>Incorrecta.</b> ") + "La respuesta es " + LET[q.correct] + ". " + esc(q.exp);
+  });
+  GROUPS.forEach(function(g, gi){ var t = document.getElementById("tr" + gi); if (t) t.hidden = false; });
+  testEl.classList.add("done");
+  var pct = Math.round(score / ALL.length * 100), h = '<div class="res" id="res"><h2>Resultado</h2><div class="big">' + score + ' <small>de ' + ALL.length + ' · ' + pct + '%</small></div>';
+  DOMS.forEach(function(d){
+    var r = byDom[d.n], p = Math.round(r.ok / r.tot * 100);
+    h += '<div class="dbar"><span>Sección ' + d.n + ' · ' + esc(d.name) + '</span><span>' + r.ok + '/' + r.tot + '</span><div class="tr2"><i style="width:' + p + '%"></i></div></div>';
+  });
+  h += '<p class="lead" style="margin-top:1rem">Revisa las explicaciones de cada pregunta y repasa primero el dominio con menor puntaje.</p><div class="actions"><button class="btn ghost" type="button" id="onlyWrong">Ver solo las incorrectas</button><button class="btn" type="button" id="again">Reiniciar la prueba</button></div></div>';
+  document.getElementById("resBox").innerHTML = h;
+  document.getElementById("onlyWrong").addEventListener("click", function(){
+    var on = document.body.classList.toggle("hide-right"); this.textContent = on ? "Ver todas las preguntas" : "Ver solo las incorrectas";
+  });
+  document.getElementById("again").addEventListener("click", reset);
+  finishEl.textContent = "Reiniciar";
+  document.getElementById("res").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function reset(){
+  stopAudio(); stopTimer(); tLeft = 9000; updTimer(); played = {}; answers = {}; save(); finished = false; confirming = false;
+  document.body.classList.remove("hide-right"); testEl.classList.remove("done");
+  document.getElementById("resBox").innerHTML = ""; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir";
+  render(); window.scrollTo({top:0});
+}
+var tLeft = 9000, tInt = null, timerBtn = document.getElementById("timerBtn");
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function updTimer(){
+  var h = Math.floor(tLeft / 3600), m = Math.floor(tLeft % 3600 / 60), s = tLeft % 60;
+  timerBtn.textContent = (tInt ? "Pausar " : "Cronómetro ") + h + ":" + pad(m) + ":" + pad(s);
+}
+function stopTimer(){ if (tInt) { clearInterval(tInt); tInt = null; } updTimer(); }
+timerBtn.addEventListener("click", function(){
+  if (finished) return;
+  if (tInt) { stopTimer(); return; }
+  tInt = setInterval(function(){
+    tLeft--; updTimer();
+    if (tLeft <= 0) { tLeft = 0; stopTimer(); timerBtn.textContent = "Tiempo cumplido"; if (!finished) finish(); }
+  }, 1000);
+  updTimer();
+});
+updTimer();
+render();
+if (canSpeak) { buildPanel(); try { window.speechSynthesis.addEventListener("voiceschanged", buildPanel); } catch (e) { window.speechSynthesis.onvoiceschanged = buildPanel; } }
+</script>
+
+</body>
+</html>
