@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Simulacro de Excelencia ECEP Inglés Media</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column; sticky progress bar; domain sections with stimulus cards, then questions. */
+:root {
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #132033;
+  --muted: #566579;
+  --line: #d6dde7;
+  --accent: #1f5fbf;
+  --accent-soft: #e3edfb;
+  --good: #17744a;
+  --good-soft: #def3e8;
+  --bad: #b0322b;
+  --bad-soft: #fbe5e3;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+    --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+    --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+  --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+  --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.top { padding: 2rem 0 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .8rem; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 1rem; max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .85rem; }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--line); margin: 1rem calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
+  padding: .6rem max(16px, env(safe-area-inset-right, 0px)) .6rem max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.prog { flex: 1 1 160px; min-width: 0; }
+.prog-t { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: .25rem; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+button { font: inherit; cursor: pointer; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .55rem 1.1rem; font-weight: 600; }
+:root[data-theme="dark"] .btn { color: #0b1420; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0b1420; } }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:focus-visible, .opt input:focus-visible + .k { outline: 3px solid var(--accent); outline-offset: 2px; }
+.warn { font-size: .85rem; color: var(--bad); }
+section.dom { margin-top: 2.5rem; }
+.dom-h { display: flex; flex-direction: column; gap: .15rem; margin-bottom: 1rem; }
+.dom-h .code { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.dom-h h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.dom-h p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.group { margin-bottom: 1.6rem; }
+.stim { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .8rem; }
+.stim h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 .5rem; }
+.stim .passage { font-family: var(--font-text); font-size: 1.05rem; line-height: 1.65; white-space: pre-line; margin: 0; max-width: 65ch; }
+.audio { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.audio .st { font-size: .88rem; color: var(--muted); }
+.tr { margin-top: .8rem; border-top: 1px dashed var(--line); padding-top: .7rem; }
+.tr .passage { font-size: .98rem; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .7rem; }
+.q-stem { display: flex; gap: .7rem; margin: 0 0 .7rem; font-weight: 500; }
+.q-n { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; min-width: 1.8rem; }
+.opts { display: grid; gap: .4rem; }
+.opt { display: flex; gap: .7rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .k { flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.opt .t { min-width: 0; overflow-wrap: anywhere; }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .k { background: var(--accent); border-color: var(--accent); color: #fff; }
+.done .opt { cursor: default; }
+.done .opt:hover { border-color: var(--line); }
+.done .opt.sel { border-color: var(--line); background: transparent; }
+.done .opt.sel .k { background: transparent; color: var(--muted); border-color: var(--muted); }
+.done .opt.ok { border-color: var(--good); background: var(--good-soft); }
+.done .opt.ok .k { background: var(--good); border-color: var(--good); color: #fff; }
+.done .opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.done .opt.no .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+.exp { margin-top: .7rem; font-size: .92rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .6rem; }
+.exp b { color: var(--ink); }
+.res { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem; margin-top: 1.5rem; }
+.res h2 { font-family: var(--font-display); margin: 0 0 .2rem; font-size: 1.4rem; }
+.big { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.big small { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.dbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; margin-top: .9rem; font-size: .9rem; }
+.dbar .tr2 { grid-column: 1 / -1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.dbar .tr2 i { display: block; height: 100%; background: var(--accent); }
+.dbar span:last-of-type { font-variant-numeric: tabular-nums; font-weight: 600; }
+.res .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.hide-right .q.right { display: none; }
+.vp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; margin-top: 1.2rem; display: grid; gap: .4rem; }
+.vp label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.vp select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; min-width: 0; max-width: 100%; }
+.vp input[type=range] { width: 100%; accent-color: var(--accent); }
+.chk { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem !important; color: var(--ink) !important; font-weight: 500 !important; }
+.chk input { margin-top: .25rem; accent-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.vp-n { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); }
+.vp b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">ECEP · Inglés Educación Media · Nivel C1</div>
+    <h1>Simulacro de excelencia: Inglés Media</h1>
+    <p class="lead">60 preguntas cerradas con el formato de la prueba oficial: 15 de listening (3 audios), 17 de reading (3 textos de 330 a 450 palabras), 10 de Use of English y 18 de casos pedagógicos. Los temas siguen lo que reportaron quienes rindieron la prueba 2025. Las alternativas son largas y parecidas, con trampas típicas (verdad parcial, palabras extremas, causa invertida, cambio de destreza). Los textos y audios son redacciones propias; algunas cifras y estudios son ficticios.</p>
+    <ul class="facts"><li>60 preguntas cerradas</li><li>15 de audio</li><li>2 h 30 min</li><li>Corrección al final</li></ul>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <div class="prog">
+        <div class="prog-t" id="progT">0 de 60 respondidas</div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </div>
+      <button class="btn ghost" id="timerBtn" type="button">Cronómetro 2:30:00</button>
+      <span class="warn" id="warn" hidden></span>
+      <button class="btn" id="finish" type="button">Finalizar y corregir</button>
+    </div>
+  </div>
+
+  <div id="saveBox"></div><div id="resBox"></div>
+  <div id="vpBox"></div>
+  <main id="test"></main>
+  <p class="note">Material de práctica original basado en los reportes de la prueba 2025 y en el análisis de pruebas anteriores. Las preguntas, textos y audios son redacciones propias; no son los de la prueba oficial y algunas cifras o estudios son ficticios. El audio usa la voz del navegador: si suena poco natural, cambia de voz, baja la velocidad o lee el transcript al finalizar.</p>
+</div>
+
+<script>
+var DOMS = [
+  {n:1, name:"Listening", sub:"Preguntas 1 a 15 · 3 grabaciones. En la prueba real cada grabación se escucha una sola vez: lee las preguntas antes de escuchar"},
+  {n:2, name:"Reading", sub:"Preguntas 16 a 32 · 3 textos de extensión y nivel C1"},
+  {n:3, name:"Use of English", sub:"Preguntas 33 a 42 · Gramática y vocabulario en uso"},
+  {n:4, name:"Teaching and Learning Scenarios", sub:"Preguntas 43 a 60 · Casos de aula con alternativas largas y parecidas"}
+];
+
+/* Each question: [stem, correct answer, [3 distractors], explanation in Spanish starting with the trap] */
+var GROUPS = [
+
+/* ================= LISTENING ================= */
+{dom:1, kind:"audio", title:"Recording 1 · Fear", mono:"Good evening, and thank you for coming to tonight’s talk. I want to begin with a confession: I study fear for a living, and I am still afraid of heights. People often assume that, after thirty years of research, I must have conquered every phobia. I haven’t, and I have come to believe that I shouldn’t want to. Fear, after all, is not a malfunction. It is one of the oldest alarm systems we have. When the brain detects a threat, a small structure called the amygdala sets off a chain of reactions in a fraction of a second: the heart speeds up, the muscles tense and attention narrows. We usually describe the result as fight or flight, but in many experiments the most common reaction is actually a third one: freezing. Animals, and people, simply stop and wait. The trouble starts when the alarm goes off at the wrong moment. In one study of about twelve hundred university students, nearly half said that their fear of failing an exam made them study less, not more. Fear had become paralysing instead of protective. Psychologists draw a useful distinction here. Fear is a response to a danger that is present, like a dog barking at you. Anxiety is a response to a danger that might arrive, like an exam in three weeks. The first usually fades once the danger disappears; the second can follow you around for months. So what can we do? Not suppress it. Studies show that people who are told to just calm down often end up feeling worse. A more successful approach is to name the emotion and then to face the feared situation gradually, in small steps, until the brain learns that the alarm was unnecessary. Fear, then, is a double-edged sword: it can keep us alive, and it can keep us from living. The aim is not to remove it, but to make sure that we, and not the alarm, decide what happens next. Thank you.",
+ qs:[
+ ["Which of the following best summarizes the speaker’s main message?","Fear is a useful alarm that causes problems only when it is misdirected, so the goal is to manage it rather than to eliminate it.",["Fear and anxiety are really the same emotion, which is why both should be treated with exactly the same technique.","After years of research, experts learn to overcome their own fears completely and can teach others to do the same.","Facing the feared situation step by step is the only reliable way of removing fear from our lives for good."],"Trampa: la tercera opción usa ideas del audio (exposición gradual) pero con palabras extremas (‘only’, ‘for good’). La oradora dice lo contrario: el objetivo no es eliminar el miedo. La idea global es manejarlo, no suprimirlo."],
+ ["According to the speaker, which reaction is the most common in many experiments on fear?","Staying still and waiting",["Fighting the threat directly","Running away from the danger","Asking other people for help"],"Trampa: la creencia popular es ‘fight or flight’. La oradora aclara que en muchos experimentos la reacción más común es una tercera: quedarse inmóvil (‘freezing’)."],
+ ["What did the study of about twelve hundred university students show?","Nearly half of them studied less because they were afraid of failing.",["Nearly half of them failed the exam because they had studied less than their classmates.","Nearly half of them studied more, because fear of failing is a protective emotion.","About a fifth of them felt anxiety, which faded once the exam was over."],"Trampa: invertir la relación causal. El audio dice que el miedo a fallar los llevó a estudiar menos, no que estudiar menos los hizo fallar. ‘A fifth’ no aparece en el estudio."],
+ ["What does the speaker mean by saying that fear is “a double-edged sword”?","Fear can have both useful and harmful effects.",["Fear is a weapon that people use against each other.","Fear is an emotion that is difficult to see coming.","Fear is an emotion that appears in two different forms."],"Modismo: ‘double-edged sword’ = algo con ventajas y desventajas a la vez. La oradora lo explica en la frase siguiente: puede mantenernos vivos y puede impedirnos vivir."],
+ ["Why does the speaker begin by admitting that she is still afraid of heights?","To show that fear is normal even for experts and to introduce the idea that it should not be eliminated",["To prove that thirty years of research on fear have produced no practical results for patients","To explain why she decided to dedicate her career to the study of fear","To invite the audience to share their own phobias with the person sitting next to them"],"Función de un detalle: la confesión abre el tema y sostiene la tesis (‘I have come to believe that I shouldn’t want to’). Los otros motivos no se dicen en el audio."]
+ ]},
+
+{dom:1, kind:"audio", title:"Recording 2", link:{url:"https://www.youtube.com/watch?v=y-2rIVzVrbM", label:"Enlace que aportaron tus compañeros: entrevista real sobre el mismo tema (no verifiqué su contenido)"},
+ lines:[["Host","Welcome back to Late Edition. My guest tonight starred in last summer’s film Meridian, which has just become the biggest blockbuster of the decade. Nora Whitfield, welcome."],["Nora","Thank you. Though, between us, I never think of it as the biggest anything. Numbers like that don’t mean much when you’re standing in a wet field at five in the morning."],["Host","Still, a hit of that size gives you a platform. Do you feel a responsibility to use it?"],["Nora","Responsibility is a heavy word. I’d call it an opportunity. Not every time, and not with every project, because I’m wary of actors who lecture people. But when millions of people are paying attention, staying silent is also a choice."],["Host","Press tours must be exhausting."],["Nora","More than any shoot I’ve done. Every four minutes a new journalist walks in with the same three questions, and you have to sound as if you’re answering them for the first time. So I try to treat each one as a conversation, not a performance. And let’s be honest, we’re all peddling our wares in one way or another. What matters is whether you’re willing to say something true while you’re doing it."],["Host","Which brings us to your next film, The Quiet Ballot, opening six weeks before the national election."],["Nora","Yes, and the timing isn’t accidental. We wanted people to see it before they vote, and I take that seriously. The story follows a town where an election was decided by a clerical error. If it makes a few thousand people check their registration, it will have been worth more than any box-office record."],["Host","Nora Whitfield, thank you."],["Nora","Thank you."]],
+ qs:[
+ ["The host calls Meridian “the biggest blockbuster of the decade”. What does “blockbuster” mean in this context?","A film that has been enormously successful with audiences",["A film that was extremely expensive to make but lost money","A film that received more critical awards than any other","A film that was released in the largest number of cinemas"],"Trampa: asociar ‘blockbuster’ con premios o con costo. Un blockbuster es una película de enorme éxito comercial. Nada en el audio habla de premios ni de cines."],
+ ["What does Nora imply when she says that numbers like that “don’t mean much when you’re standing in a wet field at five in the morning”?","The financial results seem less important to her than the hard work behind the film.",["She regrets having accepted a project with such difficult working conditions.","She believes that the media has exaggerated the success of the film.","She thinks that the figures are unfair to the rest of the crew."],"Inferencia: contrasta las cifras con el esfuerzo real del rodaje. No expresa arrepentimiento ni desconfía de las cifras; la oración siguiente de la entrevista lo confirma con la idea de responsabilidad y oportunidad."],
+ ["What does Nora mean by “we’re all peddling our wares in one way or another”?","Everyone has to promote whatever they have made or have to offer.",["Everyone pretends to enjoy interviews even when they find them tiring.","Everyone has to compete with others for the same jobs.","Everyone earns money by selling things that they own."],"Modismo: ‘peddle one’s wares’ = promocionar lo que uno ofrece. Es la versión del reporte ‘salesmen of our wares’. La trampa es la última opción, que lo toma literalmente."],
+ ["What does Nora say about the date on which The Quiet Ballot opens?","It was chosen on purpose so that audiences could see the film before voting.",["It is a coincidence that the production team decided not to change.","It was imposed by the studio against the wishes of the cast.","It was postponed by six weeks to avoid the election campaign."],"Trampa numérica: ‘six weeks’ aparece en tres opciones. Nora dice ‘the timing isn’t accidental’: fue una decisión deliberada."],
+ ["Which alternative best describes the communicative situation of the recording?","A conversational interview in which a talk show host speaks with a guest",["A formal press conference in which several journalists question an actress","A promotional advertisement for the film Meridian","A discussion in which two actors compare their experiences on a press tour"],"Trampa: Nora menciona a los periodistas de las giras de prensa, pero la situación real es un conductor que entrevista a una invitada en su programa. Se identifica por quién pregunta y en qué formato."]
+ ]},
+
+{dom:1, kind:"audio", title:"Recording 3 · Magna Carta", mono:"Welcome to Little Histories. Today, the Magna Carta: a document most people think they know, and most people get slightly wrong. On the fifteenth of June, twelve fifteen, King John of England put his seal to a charter at Runnymede, a meadow beside the River Thames, not far from Windsor. He did not do it willingly. John had lost most of his lands in France, raised heavy taxes to pay for failed wars, and quarrelled with the Church and with his own barons. By the spring of twelve fifteen, a group of rebel barons had taken the city of London, and the king had no choice but to negotiate. The charter, whose name is simply Latin for the Great Charter, promised that no free man could be imprisoned or punished except by the lawful judgment of his equals or by the law of the land. In effect, it said that even the king was subject to the law. That idea would echo for centuries. But here is the part that is often forgotten. Many people in England at the time, perhaps most of them, were not free men at all. They were villeins, tied to the land of their lords, and the charter said very little about them. It protected the barons first. And it did not last. Barely ten weeks later, Pope Innocent the Third declared the charter null and void, arguing that John had signed under pressure. Civil war followed, and it was still being fought when John died in twelve sixteen. The charter was reissued several times by later kings, and the version of twelve twenty-five became the basis of later law. In twelve ninety-seven, it was finally entered onto the statute roll. Almost all of its original clauses have since been repealed. Yet the Magna Carta endures as a symbol of an idea: that power must answer to the law. Thank you for listening.",
+ qs:[
+ ["According to the speaker, why did King John have to negotiate with the barons?","Because rebel barons had taken London and, after failed wars and heavy taxes, he no longer had the means to resist them",["Because the Pope had threatened to remove him from the throne unless he sealed the charter","Because a French army had landed in the south of England and was marching towards Windsor","Because the barons had offered him money in exchange for sealing the charter"],"Trampa: opciones que suenan históricas pero no se dicen. El audio da la causa inmediata (los rebeldes tomaron Londres) y el contexto (guerras fallidas, impuestos, disputas con la Iglesia y los barones)."],
+ ["Which limitation of the charter does the speaker emphasize?","It offered very little to the villeins, who may have made up most of the population.",["It protected the Church before it protected the barons, who were left aside.","It was written in a language that only scholars and churchmen were able to read.","It applied only to the lands that the king still held in France after the war."],"Detalle central: ‘It protected the barons first’ y la mayoría eran villeins. Ojo con ‘the Church’: el audio dice que Juan se enemistó con la Iglesia, no que la carta la protegiera primero."],
+ ["Which of the following sequences of events matches the talk?","Rebels take London → John seals the charter at Runnymede → The Pope annuls it → Civil war goes on until John dies",["John seals the charter → Rebels take London → The Pope annuls it → Civil war begins","Rebels take London → The Pope annuls the charter → John seals it at Runnymede → John dies","John dies → The charter is reissued → The Pope annuls it → The charter is entered onto the statute roll"],"Trampa: cada alternativa mezcla los mismos hechos en otro orden. Anota el orden mientras escuchas: Londres, sello, anulación del Papa, guerra y muerte de Juan (1216)."],
+ ["The speaker says that, barely ten weeks later, the Pope declared the charter “null and void”. In this context, “null and void” means","without any legal force",["temporarily suspended until the war ended","rewritten by the Church in a new form","forgotten by the people of England"],"Vocabulario en contexto: ‘null and void’ = sin validez legal. Trampa: ‘temporarily suspended’, porque el Papa la anuló del todo, no la suspendió."],
+ ["What is the speaker’s main purpose in the talk?","To inform listeners about the history of the charter and to correct a common simplification of it",["To persuade listeners that the charter should be restored as a part of modern law","To narrate the whole life of King John, from his youth to his death in civil war","To criticize the barons for rebelling against their king and starting a civil war"],"Propósito: un relato histórico informa. El comienzo (‘most people get slightly wrong’) añade la corrección de una idea simplificada. No hay intención de persuadir ni de criticar."]
+ ]},
+
+/* ================= READING ================= */
+{dom:2, kind:"text", title:"Reading 1 · Was farming our greatest blunder?", link:{url:"https://theconversation.com/was-agriculture-the-greatest-blunder-in-human-history-85898", label:"Artículo original que reportaron tus compañeros (este texto es una redacción propia sobre las mismas ideas)"},
+ text:"1. Around twelve thousand years ago, every human being on Earth lived by hunting animals and gathering wild plants. Within a few thousand years, most people were farmers. No other change in our history has reshaped diet, disease, family life and politics so thoroughly, and it happened, in evolutionary terms, almost overnight. In 1987 the scientist Jared Diamond asked a question that still divides scholars: was the invention of farming humanity’s greatest blunder?\n\n2. The first thing to understand is that farming was not a single invention. Archaeologists now believe that it appeared independently in at least seven places, from the Fertile Crescent to the highlands of New Guinea and the river valleys of China, and perhaps in as many as eleven. Why so many unconnected societies made the same move at roughly the same time is not fully understood, but the end of the last Ice Age and the warmer, more stable climate that followed probably played a decisive part.\n\n3. The costs, however, are easier to document than the causes. Skeletons of early farmers are, on average, smaller and less healthy than those of the foragers who came before them. The explanation is largely nutritional: at Abu Hureyra, in present-day Syria, the diet shrank from well over a hundred wild plants to a handful of crops. Communities that relied on maize absorbed less iron and suffered more anaemia, while those that lived mainly on rice often lacked sufficient protein.\n\n4. Disease followed the same pattern. Larger settlements, close contact with livestock and stored grain that attracted pests created ideal conditions for infections, many of which jumped from animals to people. At the same time, surpluses could be owned, and ownership produced hierarchies: first chiefs, then dynasties, then cities and empires whose consequences we are still living with.\n\n5. It would be foolish to deny the benefits. Farming made it possible to feed far more people from the same land, and a global population that once numbered a few million now exceeds eight billion. But my own judgement is blunt: on balance, the harms have outweighed the gains. Calling farming a blunder, however, does not mean proposing a return to the Stone Age. Billions of people depend on agriculture, and there is no way back. The task, instead, is to learn from the mistake and to make farming healthier, fairer and kinder to the planet than it has been so far.",
+ qs:[
+ ["Which of the following best describes the main idea of the text?","Although farming made large populations possible, its health, social and environmental costs have outweighed its benefits, so the practical conclusion is to improve it rather than abandon it.",["Farming was invented once, in the Fertile Crescent, and its spread to other regions explains the growth of inequality and disease.","Because farming was humanity’s greatest blunder, modern societies should gradually return to hunting and gathering as a way of life.","Scholars still disagree about whether farming was a blunder, and the evidence is too uncertain for any conclusion to be drawn."],"Trampa: tres opciones usan datos del texto pero cambian la tesis. El autor sí concluye (‘my own judgement is blunt’) y descarta volver atrás (‘there is no way back’). Además dice que la agricultura surgió de forma independiente en varios lugares."],
+ ["In the title and in paragraph 1, the word “blunder” refers to","a serious error of judgement",["an unavoidable tragedy","a deliberate crime","a surprising discovery"],"Vocabulario en contexto: ‘blunder’ = error grave. Trampa: ‘an unavoidable tragedy’ parece cercana a la idea de que no hay vuelta atrás, pero la pregunta es por el significado de la palabra, no por la tesis."],
+ ["According to the text, why were early farmers generally less healthy than the foragers who preceded them?","Their diet became narrower and often lacked nutrients such as iron or protein.",["Their settlements were small and isolated, which reduced contact with livestock.","They moved constantly in search of new fields, which exhausted them.","They ate wild plants that were less nutritious than cultivated crops."],"Trampa: invertir el dato. El texto dice que pasaron de más de cien plantas silvestres a unos pocos cultivos, y que el maíz y el arroz dejaban carencias. Los asentamientos eran más grandes, no más pequeños."],
+ ["In paragraph 4, what does the author imply when saying that ownership led to “cities and empires whose consequences we are still living with”?","The societies that grew out of owning surpluses still shape our lives today.",["Early farmers created hierarchies on purpose in order to control the spread of disease.","Hierarchies disappeared as soon as the first empires collapsed.","Hierarchies benefited foragers more than they benefited farmers."],"Inferencia: ‘we are still living with’ indica efectos que perduran hasta hoy. Ninguna de las otras opciones aparece en el texto."],
+ ["Which of the following best describes the author’s position?","Critical of the overall effects of farming, but realistic about the impossibility of abandoning it",["Enthusiastic about the progress farming made possible, although aware of minor problems","Neutral, because the text presents both views without taking sides","Pessimistic, because humanity cannot do anything to improve agriculture"],"Trampa: ‘neutral’ parece prudente, pero el autor opina (‘on balance, the harms have outweighed the gains’). Tampoco es pesimista total: propone mejorar la agricultura."],
+ ["What is the function of the sentence “It would be foolish to deny the benefits” at the beginning of paragraph 5?","To concede an opposing point before presenting the author’s final judgement",["To contradict the thesis that the author stated in the first paragraph","To introduce a new historical example that supports the author’s argument","To criticize the scholars who disagree with Diamond about the effects of farming"],"Función retórica: es una concesión. El autor reconoce un argumento contrario y enseguida lo rebate con ‘But my own judgement is blunt’."]
+ ]},
+
+{dom:2, kind:"text", title:"Reading 2 · Panda diplomacy",
+ text:"1. When a giant panda cub is born in a zoo, the news travels the world. Few animals have been so successfully turned into symbols, and fewer still into diplomatic instruments. Since the 1950s, China has sent pandas abroad as gifts to friendly governments, a tradition that observers have nicknamed “panda diplomacy”. Since the 1980s, however, the animals are no longer given away: they are leased, typically for ten years, for a fee reportedly around one million dollars a year per pair, and any cub born abroad remains the property of China.\n\n2. Critics see in this arrangement a form of soft power dressed up as conservation. Supporters answer that the fees fund the reserves where wild pandas live, and there is evidence that the money has been put to use: in 2016, the International Union for Conservation of Nature moved the giant panda from “endangered” to “vulnerable”, crediting decades of habitat protection and a rise in the wild population, which is thought to number around 1,800 animals today.\n\n3. The reclassification was celebrated in Beijing, but conservationists were quick to add a note of caution. Pandas depend almost exclusively on bamboo, and bamboo forests are being fragmented by roads, farms and, increasingly, by climate change. Small groups of pandas, isolated from one another, risk inbreeding, and a single flowering and die-off of a bamboo species can leave an entire group hungry. In response, the government has begun to link separate reserves with forest corridors and, in 2021, announced a Giant Panda National Park covering some 27,000 square kilometres.\n\n4. Whether this amounts to a genuine commitment to biodiversity or an exercise in public relations is, perhaps, a false choice. Pandas are a so-called umbrella species: protecting enough forest to sustain them also shelters thousands of other creatures, from golden snub-nosed monkeys to rare orchids that no ministry would ever have thought of saving on their own. It may be cynical to protect nature because the tourists like it, but cynicism has rarely produced such results.\n\n5. Still, the policy has its limits. A bear that costs millions to keep and breed in captivity is hardly an efficient use of conservation money, and the wild populations of less photogenic species receive nothing like the same attention. Panda diplomacy, in short, may have saved the panda; whether it has served nature as a whole remains an open question.",
+ qs:[
+ ["Which of the following would be the most suitable title for the text?","Panda Diplomacy: Soft Power, Conservation and Unresolved Questions",["How China Saved the Giant Panda from Extinction","The Business of Zoos: Why Pandas Cost One Million Dollars","Bamboo Forests in Danger: The Hidden Threat to Wildlife"],"Título: debe cubrir todo el texto, no un párrafo. La primera opción exagera (‘saved’), la segunda solo cubre el párrafo 1 y la tercera solo el 3."],
+ ["According to the text, what happens to a cub born in a foreign zoo under the current arrangement?","It remains the property of China.",["It is given to the host government as a gift.","It stays with the host zoo once the ten-year lease ends.","It is sold to a third country at the end of the lease."],"Dato explícito del párrafo 1. Trampa: confundir el sistema antiguo (regalos, década de 1950) con el actual (arriendo)."],
+ ["In paragraph 2, the word “crediting” (“crediting decades of habitat protection”) means","recognizing something as the cause of an improvement",["lending money to support a project","praising someone publicly without any evidence","adding an amount of money to an account"],"Vocabulario en contexto: ‘crediting X’ = atribuirle a X el mérito. Trampa: los significados financieros (lending, account) de la misma palabra."],
+ ["What can be inferred from the sentence “a single flowering and die-off of a bamboo species can leave an entire group hungry”?","Pandas have few alternative foods, so their survival depends on the stability of bamboo.",["Pandas eat bamboo only when it flowers, and starve for the rest of the year.","Bamboo flowers are poisonous to pandas, which is why whole groups die out.","Pandas cannot move to other forests because of government restrictions."],"Inferencia: si un solo evento deja a un grupo con hambre, es porque dependen casi exclusivamente del bambú (‘depend almost exclusively on bamboo’)."],
+ ["Which of the following statements from the text expresses an OPINION rather than a fact?","“A bear that costs millions to keep and breed in captivity is hardly an efficient use of conservation money.”",["“In 2016, the International Union for Conservation of Nature moved the giant panda from ‘endangered’ to ‘vulnerable’.”","“Pandas depend almost exclusively on bamboo.”","“In 2021, the government announced a Giant Panda National Park.”"],"Hecho u opinión: la primera es un juicio de valor (‘hardly an efficient use’). Las otras tres son hechos comprobables."],
+ ["Which of the following best describes the author’s attitude towards panda diplomacy in the last paragraph?","Cautiously appreciative, but uncertain about its wider value",["Openly hostile, because it exploits animals for political gain","Enthusiastic, because it has solved the problems of conservation","Indifferent, because it is only a matter of politics"],"Actitud: reconoce que quizá salvó al panda (‘may have saved the panda’) pero deja abierta la pregunta sobre la naturaleza en general. No es hostil ni entusiasta."]
+ ]},
+
+{dom:2, kind:"text", title:"Reading 3 · Do pets really make us healthier?",
+ text:"1. Ask any dog owner whether a pet is good for their health and you will probably receive a speech. Walks, laughter, a warm head on the knee after a bad day: the benefits seem so obvious that few people ever ask for proof. Scientists, on the other hand, have asked, and their answers are more complicated than the advertising of pet-food companies would suggest.\n\n2. Some of the evidence is encouraging. Several studies have found that people who own dogs walk more each week than people who do not, and regular walking is closely linked to lower blood pressure and a reduced risk of heart disease. Others suggest that stroking an animal may lower levels of the stress hormone cortisol, at least for a short time. For older adults who live alone, a pet can provide routine, company and a reason to leave the house.\n\n3. Yet researchers urge caution. Most of these studies are observational: they compare people who have pets with people who do not, rather than assigning animals at random. It is entirely possible, then, that healthier and more active people are simply more likely to adopt a dog in the first place. Other work has found no clear benefit at all, and in some surveys pet owners report feelings of guilt and worry, particularly when an animal is ill or has to be left alone for long hours. Allergies and the cost of veterinary care are further burdens that rarely appear in the glossy photographs.\n\n4. None of this means that pets are bad for us. It means that the question “Are pets good for you?” deserves a more careful answer than “Always”. For many people, an animal is a source of joy and structure; for others, it is an expensive responsibility they were not ready for. The evidence suggests that the best predictor of benefit is not the species of the animal but the fit between the animal and the person who looks after it.",
+ qs:[
+ ["Which of the following best expresses the main idea of the text?","The link between owning a pet and being healthy is real for some people, but it is less certain than commonly believed.",["Pets are harmful to the health of most of their owners.","Dog owners are healthier than other people because they walk more, as several studies have proved.","Pet-food companies exaggerate the benefits of owning an animal in order to sell more products."],"Trampa: ‘as several studies have proved’. El texto dice que hay asociación, no prueba (estudios observacionales). Las publicidades de pet-food se mencionan solo de pasada en el párrafo 1."],
+ ["According to paragraph 3, why do researchers urge caution about the studies?","Because the studies observe people who already own pets and cannot show that pets cause better health",["Because the studies were paid for by pet-food companies, which want to sell more products","Because the studies involved too few older adults living alone, who benefit most from pets","Because the studies show that stroking animals increases the stress hormones of their owners"],"Razón metodológica: son estudios observacionales (no asignan mascotas al azar). Las otras opciones no aparecen o contradicen el párrafo 2."],
+ ["What does the author imply by “the glossy photographs” in paragraph 3?","Idealized images that leave out the difficulties of owning a pet",["High-quality pictures that scientists use to illustrate their studies","Photographs that pet owners take of their animals every day","Advertisements that show expensive veterinary treatments"],"Lenguaje figurado: ‘glossy photographs’ representan la imagen idealizada que omite alergias y costos. Trampa: tomar la expresión de forma literal."],
+ ["Which of the following statements best paraphrases the last sentence of the text?","Whether a pet is beneficial depends more on how well the owner and the animal suit each other than on the kind of animal.",["Dogs are the best pets because they suit most people, whatever their age or their lifestyle.","The benefit of a pet depends mainly on how much money the owner can spend on its food and care.","The kind of animal is the key factor in the benefit, and the personality of the owner matters little."],"Paráfrasis: ‘the fit between the animal and the person’ = qué tan bien se acomodan dueño y animal. La última opción invierte la idea (‘not the species’)."],
+ ["What is the author’s main purpose in the text?","To invite readers to think critically about a widely held belief",["To warn readers against adopting pets","To persuade readers to adopt a dog","To summarize the findings of a single study"],"Propósito: el autor no está a favor ni en contra de las mascotas (‘None of this means that pets are bad for us’); cuestiona una creencia con evidencia mixta."]
+ ]},
+
+/* ================= USE OF ENGLISH ================= */
+{dom:3, kind:"none", title:"Use of English", qs:[
+ ["The durian is ______ fruit I have ever come across; some hotels even ban it from their rooms.","the smelliest",["smelliest","the smellier","the most smelliest"],"Superlativo de adjetivo corto terminado en -y: y→i + -est, con artículo ‘the’. Trampa: ‘smelliest’ sin artículo es incompleto delante de ‘fruit I have ever…’."],
+ ["If the situation gets any ______, this will be the ______ crisis in the company’s history.","worse / worst",["worst / worse","worse / worse","worst / worst"],"‘worse’ es comparativo (any worse) y ‘worst’ superlativo (the worst + sustantivo). Trampa: las cuatro combinaciones usan las mismas palabras; revisa ‘any’ (comparativo) y ‘the’ (superlativo)."],
+ ["In the sentence “The students elected Marta class president”, the phrase “class president” functions as","an object complement",["a subject complement","an indirect object","an adverbial of purpose"],"Marta es el objeto directo y ‘class president’ completa al objeto (lo describe/renombra): object complement. Trampa: subject complement describe al sujeto (‘Marta is class president’)."],
+ ["______ the warning signs earlier, the company might have avoided bankruptcy.","Had the managers noticed",["Should the managers notice","If the managers would have noticed","Were the managers noticing"],"Tercer condicional con inversión: Had + sujeto + participio = If + sujeto + had + participio. Trampa: ‘If… would have’ es un error clásico, y ‘Should/Were’ corresponden a otros condicionales."],
+ ["The match went ahead ______ the rain had been falling since dawn.","even though",["despite","in spite of","owing to"],"‘Even though’ introduce una cláusula con sujeto y verbo; ‘despite’ e ‘in spite of’ exigen sustantivo o gerundio; ‘owing to’ expresa causa, no contraste."],
+ ["In which sentence is “early” used as an ADVERB?","They arrived early for the interview.",["She caught an early flight to Santiago.","The early train was cancelled again.","It was an early start for everyone."],"‘early’ modifica al verbo ‘arrived’ en la correcta; en las otras modifica a un sustantivo (flight, train, start), por lo tanto es adjetivo. Trampa: ‘early’ es una de las palabras que tienen la misma forma como adjetivo y adverbio."],
+ ["In the sentence “I suggest that he be given more time”, the verb form “be” is used to express","a recommendation or request",["a habitual action in the past","a completed action in the past","a fact that is certain to happen"],"Subjuntivo: se usa para deseos, sugerencias, pedidos o exigencias (suggest, insist, demand that + base form). No expresa hábito ni certeza."],
+ ["The report contains several errors that ______ before it was sent to the client.","should have been corrected",["should be corrected","should have corrected","should correct"],"Modal perfecto en pasiva: should + have + been + participio. Trampa: ‘should have corrected’ es voz activa, pero los errores no ‘corrigen’: son corregidos."],
+ ["Our car ______ on the motorway, so we arrived two hours late.","broke down",["broke up","broke out","broke into"],"‘break down’ = averiarse. ‘break up’ = terminar/dividirse; ‘break out’ = estallar; ‘break into’ = entrar a la fuerza."],
+ ["No longer just a ______ hobby for collectors, vinyl is experiencing a major resurgence in ______ music.","niche / mainstream",["mainstream / niche","popular / niche","niche / underground"],"‘niche’ = de nicho, de interés reducido; ‘mainstream’ = corriente principal. El sentido ‘ya no solo un hobby de nicho… sino en la música popular’. Es el ítem de cloze reportado."]
+]},
+
+/* ================= TEACHING ================= */
+{dom:4, kind:"none", title:"Teaching and Learning Scenarios · Lee cada caso completo antes de responder", qs:[
+ ["Ms. Rojas teaches a second-year Media class (level A2+/B1). Today’s lesson is built around an article on teenagers and social media. She hands out the text, tells students to read it silently for fifteen minutes and then asks eight comprehension questions orally. Many students consult their dictionaries for almost every line, several say “I don’t understand anything”, and only three students answer the questions. After the class she comments that adding any previous stage would have taken too much time. Which analysis best explains the difficulties observed?","She left out a pre-reading stage in which students could have activated what they already know about the topic, predicted the content and met a few key words, so they faced the text without a framework for interpreting it.",["She chose a topic that is too close to the students’ daily lives, so they relied on their personal opinions instead of on the information of the text, and this lowered the quality of their answers to her questions.","She asked the comprehension questions orally instead of in writing, which increased the demand on the students’ memory and made it more difficult for them to monitor their own understanding while they were reading.","She allowed the use of dictionaries during silent reading, which is contrary to developing global reading strategies and explains why students could not follow the argument of the article."],"Secuencia pre-/while-/post-reading: el pre-reading activa conocimientos previos, anticipa el contenido y prepara el vocabulario clave. Omitirlo es el error metodológico reportado en la prueba. Trampa: las otras opciones describen síntomas (diccionario, preguntas orales) o conclusiones exageradas (‘the only reason’)."],
+ ["Mr. Silva asks his third-year students to write a paragraph about a trip. Before handing it in, they swap paragraphs in pairs. Using a checklist that the class designed together (topic sentence, past tenses, connectors, spelling), each student reads the partner’s text and writes two comments: one strength and one suggestion. Then each student revises his or her own paragraph and submits it. Which statement best describes the procedure and its main contribution to learning?","It is peer assessment: classmates apply shared criteria to each other’s work, which helps students notice the features of a good text and receive suggestions they can use to improve the paragraph before submitting it.",["It is self-assessment: since each student finally revises his or her own text, the checklist works as an instrument for estimating one’s own mark, and the partner’s comments are only a secondary support for that estimation.","It is summative assessment: since the paragraph will be graded afterwards, the checklist determines the final mark and the partner’s comments serve to certify that each student has reached the learning objective.","It is diagnostic assessment: the comments exchanged by the pairs tell the teacher what students already knew before the unit started, so that the unit can then be planned according to those results."],"Peer assessment = los compañeros evalúan el trabajo de otros con criterios compartidos (self = evalúo mi propio trabajo). Trampa: en la prueba se contrastan los dos; aquí el intercambio entre pares y el uso para mejorar antes de la nota final la definen."],
+ ["Ms. Torres organizes a ten-minute speaking activity in groups of four: students discuss whether school uniforms should be compulsory. Most students speak spontaneously and make errors with past tenses and prepositions, but their ideas are understood. Camila, who is usually silent because she is afraid of making mistakes, finally starts to speak and says: “Last year I go to a school where we wear uniform.” Ms. Torres is tempted to stop the activity. Which course of action is most consistent with the aims of a fluency activity and with Camila’s situation?","Let the activity continue, take notes of the most frequent errors and, once it has finished, give feedback to the whole class on two or three recurrent errors without naming any student.",["Stop the activity and explain the rule of the past simple to the whole class, so that no student repeats the same error and Camila can immediately reformulate her sentence correctly in front of everyone.","Mark every error in a written report for each student and hand these reports in during the next lesson, so that students can compare their individual performance with the performance of their classmates.","Avoid any reference to the errors in order not to raise anyone’s anxiety, praise the group’s fluency in general terms and move on directly to the next unit of the programme."],"Para fluidez el feedback es diferido, específico y accionable, y no expone a alumnos ansiosos. Trampa: interrumpir (primera) rompe la comunicación; no corregir nunca (tercera) deja errores sin atender; comparar individuos (segunda) aumenta la ansiedad."],
+ ["In a lesson on the present perfect for life experiences (level B1), the teacher draws a timeline and shows six examples. Students repeat the sentences chorally, and immediately afterwards she asks groups to prepare a five-minute role-play in which they interview each other freely with “Have you ever…?”. While preparing it, students produce forms such as “I have went” and “She has saw”, cannot remember the structure and return to the simple past. Which diagnosis best explains what happened?","Between the presentation and the free production there was no controlled practice stage, such as gap-fills or guided pair drills, in which students could use the form with support and receive feedback before using it freely.",["The presentation was too short: she should have included all the exceptions and rules of the present perfect so that students could memorize the whole paradigm before moving on to a production task.","The production task was too communicative for the level: the last stage of the lesson should have been an individual written test so that each student could receive a mark for the use of the structure.","The role-play was a mistake: at B1 the production stage should have been limited to reading aloud the dialogues of the textbook, since students should not produce the structure until they have reached a high level of accuracy."],"PPP = Presentation, Practice, Production. Aquí falta la práctica controlada entre la explicación y la producción libre (error clásico). Trampa: la repetición coral no cuenta como práctica suficiente; es repetición, no uso con apoyo."],
+ ["A teacher plans a unit in which students must organize a class trip. (1) She introduces the topic, teaches some useful words and shows a model of a similar task. (2) In groups, students plan an itinerary within a budget. (3) Groups prepare how to report their plan. (4) Each group presents its itinerary to the class. (5) Finally, she draws attention to forms that appeared in the presentations (future forms and modals) and organizes some practice on them. According to Willis’s framework, which statement describes this sequence?","It follows the TBL cycle: pre-task, task, planning, report and a final language focus based on the language that students actually used while performing the task.",["It follows a PPP sequence, because the vocabulary is presented first and the grammar practice comes after students have prepared their plans, so that the task is only the last stage for using the structures.","It is a task-supported approach, because the grammar to be taught was chosen before the lesson and the task is used only as a final practice of those forms by the whole class.","It is a project-work cycle, because the language focus must take place before the task in order to guarantee that students will be accurate in their reports and presentations."],"Ciclo TBL (Willis): pre-task → task cycle (tarea, planificación, informe) → language focus. La gramática se trabaja al final a partir de lo que los estudiantes usaron. Trampa: PPP parte de la forma; TBL parte de la tarea."],
+ ["During a term, a teacher prepares her students to write an opinion paragraph. In the first weeks she gives a model paragraph, sentence starters and a list of connectors, and students write in pairs. In the middle of the term she gives them only the list of connectors. At the end of the term they write alone, with no support, and she gives feedback on their drafts. Which principle best explains her procedure?","Scaffolding: the support is adjusted to what students need at each moment and is gradually withdrawn as they become able to carry out the task independently.",["Differentiated instruction: she gives different tasks and different levels of support to different learners in the same lesson, according to the results obtained by each of them in a previous diagnostic test.","The input hypothesis: she provides language that is slightly above the learners’ present level, which makes it unnecessary for students to produce any text until they are able to do it with a high level of accuracy.","The product approach: she focuses on imitating the structure of a final model text, so that the writing process of planning, drafting and revising is replaced by copying the model with few changes."],"Scaffolding = apoyo temporal y ajustado que se retira progresivamente. Trampa: el modelo inicial hace pensar en ‘product approach’, pero lo central es el retiro gradual del apoyo; no hay tareas distintas por nivel (differentiation)."],
+ ["Diego, 16, writes very well but is almost silent in oral activities. When the teacher asks him to speak in front of the class he blushes and answers “I don’t know”. To “build his confidence” she has started calling on him by name in every lesson, and his oral performance has become worse. According to Krashen’s Affective Filter Hypothesis, which approach is most appropriate?","Reduce public exposure and anxiety by giving him low-stakes oral practice in pairs or small groups, increasing the demand gradually and valuing his messages more than his errors.",["Keep calling on him in front of the class, but ask him only easy questions so that he succeeds publicly; repeated success in front of everybody will in time lower his anxiety.","Increase the weight of oral participation in the final grade so that the fear of a low mark pushes him to take part and to overcome his shyness during the following weeks.","Replace the oral tasks by written alternatives for a long period, because he has already shown a good command of the language in his written work."],"Filtro afectivo alto (ansiedad, baja autoconfianza) bloquea la adquisición; se reduce con tareas de bajo riesgo y apoyo emocional. Trampa: exponerlo públicamente, aunque con preguntas fáciles, sigue siendo estresante; eliminar la oralidad no resuelve el problema."],
+ ["Ms. Vargas teaches a fourth-year class (level B1+) and is planning the last lesson of a unit on radio and the media. Throughout the unit students have listened to news reports, advertisements and short interviews. For the final activity, the learning goal is: “Students will be able to identify the main idea and two supporting details of a short interview they hear.” She wants the activity to give her evidence of whether the goal has been achieved. Which one is most consistent with the goal?","Students listen once to a short radio interview and complete a graphic organizer with the main idea and two supporting details.",["Students read the transcript of a short radio interview and underline the sentences that express the main idea and two supporting details, working in pairs.","Students listen to a short radio interview and then write a personal opinion of one hundred words about the topic that the interviewee mentioned.","Students listen to a short radio interview and then act out a similar interview in pairs, using the expressions that they heard in the recording."],"Alternativa que cambia la destreza: las demás trabajan reading (leer el transcript), writing (opinión) o speaking (simulación). La meta es listening: identificar idea principal y detalles de lo que se escucha."],
+ ["Several first-year students in a Chilean school write and say: “Is very hot today”, “Was a good film”, “Have a lot of people in the park” and “Don’t like it”. The group is a mixed-ability class of 35 students who started English in fifth grade, and the teacher has noticed that the same pattern appears in speaking and in writing, even among students who obtain good marks in grammar tests. She wants to understand the cause of these errors in order to plan remedial work. Which explanation and plan are most appropriate?","Syntactic interference from Spanish, where the subject may be omitted; she should show that English requires an explicit subject (it, there) and provide contrastive examples followed by controlled practice.",["Overgeneralization of an English rule, because students apply the regular rule of the present simple to every verb; she should give a list of the irregular verbs and ask students to memorize it.","Semantic interference from false friends, because students confuse words that look alike in both languages; she should prepare vocabulary lists and ask students to write sentences with each word.","Fossilization caused by lack of exposure to the language; she should increase the amount of listening and reading outside the class and then correct the errors that persist at the end of the term."],"En español se omite el sujeto (‘Hace calor’, ‘Tengo…’): interferencia sintáctica (pro-drop). Trampa: ninguna de las otras causas explica la omisión sistemática del sujeto; la solución debe tratar el rasgo concreto."],
+ ["In their compositions, a group of students writes sentences such as “The life is difficult sometimes”, “I like the music and the sports” and “We must save the water”. These students are at level A2 and have already studied the use of articles in two previous units, in which they did well in gap-fill exercises; the errors appear mainly when they write freely. Which diagnosis is the most appropriate?","In Spanish the definite article is used with abstract and generic nouns (la vida, la música, el agua), so students are transferring this pattern from their L1; contrasting examples can raise their awareness.",["Students have overgeneralized the English rule that nouns need an article in many contexts, and this error is likely to decrease once they revise the rule for countable and uncountable nouns.","This is a developmental stage that most learners go through, whatever their first language, so it is better to postpone any attention to these errors until the students reach a higher level.","Students are simplifying their messages by omitting grammatical words in order to reduce the processing load, which is a communication strategy and not a sign of influence from Spanish."],"‘Save the water’ es el ejemplo clásico de interferencia (L1 transfer): el español usa artículo con sustantivos abstractos o genéricos. Trampa: los alumnos agregan artículos (no los omiten) y el patrón coincide con el español."],
+ ["A teacher collects the following errors from her students: (1) “Many childs and mans were in the street”; (2) “She goed to the market yesterday”; (3) “I have fifteen years”; (4) “Is very cold today”. She wants to use this list in the next lesson to explain to students why they make mistakes and to decide how to deal with each type of error. Which interpretation of the list is correct?","Errors (1) and (2) are overgeneralizations: students apply the regular plural and past rules to irregular forms, which shows that they are building the English system and not only copying Spanish.",["Errors (1) and (4) are overgeneralizations: students apply English rules to irregular words, which shows that they have not yet understood that English also has regular forms of plural and past.","Errors (2) and (3) are cases of interference: students copy Spanish forms into English, so the most effective way to correct them is to translate each sentence into Spanish and compare both versions.","Errors (3) and (4) are overgeneralizations: students extend a rule of English that they have learned, so these errors are a sign of progress and the teacher should not draw the students’ attention to them."],"‘childs’, ‘mans’, ‘goed’ = sobregeneralización de reglas regulares del inglés. ‘I have fifteen years’ (tengo quince años) y ‘Is very cold’ (omisión del sujeto) = interferencia del español. Trampa: las opciones mezclan los pares de errores."],
+ ["The unit goal is: “Students will be able to describe orally their daily routines using the present simple and adverbs of frequency.” The unit lasted four weeks; during it students practised describing their day in pairs, recorded short audio messages and compared routines in small groups. The final grade of the unit will be recorded in the school’s official register, and the teacher is deciding how to assess it. Which assessment is most consistent with the goal?","Each student describes his or her own typical day to a small group for about one minute, and the teacher assesses each performance with a rubric covering fluency, accuracy of the present simple and adverbs of frequency, and vocabulary.",["A multiple-choice test of thirty items on the form of the present simple and on the position of the adverbs of frequency, with a numerical mark that is registered for each student at the end of the unit.","A written cloze exercise in which students complete sentences with the correct form of the verbs of daily routines and with the adverb that fits each context, followed by a correction on the board.","A reading comprehension quiz on an article about the daily routines of famous people, with questions about the verbs and adverbs that appear in the text, which students answer individually in writing."],"Alineación meta–actividad–evaluación: la meta es oral (describir rutinas); la evaluación debe ser una producción oral con criterios. Trampa: las demás evalúan gramática o lectura, es decir, cambian la destreza."],
+ ["A teacher notices that her students’ paragraphs consist of correct but isolated sentences: “I like football. My brother likes football. We play on Sundays. It is fun.” There is no progression of ideas and no connectors. Her students are at level B1 and have studied the main connectors in the textbook, but they do not use them when they write freely, and she has only one forty-five-minute lesson to work on this problem. She wants to develop her students’ discourse competence. Which activity is the most appropriate?","Students receive a jumbled paragraph, put the sentences in order, identify the connectors (first, then, because, however) and finally rewrite their own paragraph adding connectors to link their ideas.",["Students complete a gap-fill exercise in which each sentence needs one connector (and, but, so, because), and then correct their answers in pairs by checking them against the answer key.","Students memorize a list of the connectors that appear in the textbook (however, therefore, although) with their Spanish equivalents, in order to use them correctly in their own writing.","Students practise formal and informal greetings and farewells in short dialogues, in order to learn to choose the register that is appropriate for each social situation."],"Competencia discursiva = organizar y enlazar el texto (coherencia y cohesión, conectores). Las demás tareas trabajan la competencia lingüística (gramática), la fonológica (pronunciación) y la sociolingüística (registro)."],
+ ["In a lesson, students have listened to a radio talk about teenagers and sleep. Before listening they predicted the content from the title and a photograph, and learned the word “insomnia”. While listening they completed a table with data. The recording lasted two minutes and students listened to it twice. Ten minutes remain in the lesson, and the teacher now wants a post-listening activity that extends the learning. Which is the most appropriate?","In groups, students discuss whether they agree with the speaker’s recommendations and prepare a short list of their own advice, which they share with another group.",["Students look at the title and the photograph again and write down three things that they think the speaker will say, in order to compare them with the content of the talk.","Students listen again to the talk and check the numbers in their table, correcting the data in which they made mistakes during the first listening.","The teacher explains the words of the recording that students are likely to find difficult, and students copy them in their notebooks with their definitions."],"Pre: predecir y activar vocabulario. While: escuchar con una tarea (tabla). Post: reaccionar, discutir, extender y producir a partir de lo escuchado. Trampa: volver a escuchar para corregir la tabla es una tarea de ‘while’."],
+ ["In a controlled grammar practice, students complete oral prompts with the third person singular of the present simple. The lesson takes place in the middle of a unit; students saw the rule in the previous class and the teacher has told them that today’s goal is to use the form correctly in controlled sentences. The aim of the activity is accuracy. A usually confident student says: “She go to school by bus.” The teacher wants to react in a way that suits the aim of the activity. Which response is most appropriate?","Give immediate and brief feedback that leads the student to correct himself, for example repeating “She…?” with rising intonation, and then let him say the sentence again correctly.",["Wait until the end of the lesson and give each student an individual mark for the grammar of the whole activity, so that everybody knows how many errors he or she made.","Do not react to the error because the aim of the activity is to practise speaking, and a correction would lower the student’s confidence in front of the class.","Interrupt the activity and give a ten-minute explanation of the rules of the present simple, so that students will not repeat the same error in the next prompts."],"En una actividad de precisión (accuracy) el feedback inmediato, breve y que invita a la autocorrección es adecuado. Trampa: la regla ‘feedback diferido’ corresponde a actividades de fluidez, no a la práctica controlada."],
+ ["A teacher gives beginners the instructions of a pair activity in a long speech in English: “Now you are going to work with your partner, and one of you will ask the questions on the card while the other answers, but before answering you have to read the questions silently, and after that you swap roles.” Most students look at each other and do not know what to do. What is the best way to improve this situation?","Use short and simple instructions, demonstrate the task with one student as an example, and check understanding by asking a few questions about what each person must do.",["Translate every word of the instructions into Spanish and write the whole text on the board, so that students can read each sentence slowly before they start the activity.","Repeat the same instructions in the same words, but more slowly and in a louder voice, so that students can hear every word and understand what each person has to do.","Give no instructions at the start and let students discover by themselves what they are expected to do, because this makes them more autonomous and more motivated to work with a partner."],"Instrucciones eficaces para principiantes: breves, secuenciadas, con modelo (demonstration) y verificación de comprensión. Trampa: traducir todo reduce el input en inglés; omitirlas genera confusión."],
+ ["A teacher gives her students a list of twenty words with their translations on Monday and tests them on Friday. Results are good, but three weeks later, when the same words are needed in a speaking task, most students cannot remember them or use them correctly. She wants a procedure that favours long-term retention. Which approach is most likely to succeed?","Present the words in meaningful contexts and give students several opportunities to meet and use them over time, in varied tasks of reading, speaking and writing.",["Ask students to copy each new word and its translation ten times in their notebooks, so that the spelling and the meaning are fixed by repetition before the weekly test.","Give a longer list of words at the end of the unit, so that students can study them all together during the weekend before a final test.","Teach each word once, with a definition in English, to avoid confusing the students with too many contexts or with too many opportunities for using it."],"El vocabulario se retiene con contexto significativo, exposición repetida y uso en tareas variadas (recycling). La memorización para una prueba semanal produce resultados de corto plazo, como en el caso."],
+ ["At the end of every lesson, a teacher gives her students a card on which they write one thing that they learned and one thing that they did not understand. That night she reads the cards and uses them to decide what to review at the beginning of the next class. The cards are not graded. What type of assessment is this, and why?","Formative assessment, because information about students’ learning is collected during the process and is used to adjust the teaching immediately.",["Summative assessment, because the cards collect information from every student and the teacher keeps them as a record of what the class has learned during the unit.","Proficiency assessment, because the cards show the general level of English of each student, independently of the content that was taught in the lessons of the unit.","Placement assessment, because the teacher uses the cards to decide in which group or level each student should be placed for the rest of the school year."],"Formativa: recoge información durante el proceso para ajustar la enseñanza, sin calificación. Summative certifica al final; proficiency mide nivel general; placement ubica al alumno en un nivel."]
+]}
+];
+
+var ALL = [], n = 0;
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+GROUPS.forEach(function(g){
+  g.items = g.qs.map(function(q){
+    n++;
+    var r = rng(n * 7919 + 13), opts = [q[1]].concat(q[2]);
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+    var item = {id:n, dom:g.dom, stem:q[0], opts:opts, correct:opts.indexOf(q[1]), exp:q[3]};
+    ALL.push(item); return item;
+  });
+});
+
+var KEY = "ecep-media-excelencia-v1";
+var answers = {}, finished = false;
+try { var s = localStorage.getItem(KEY); if (s) answers = JSON.parse(s) || {}; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+function saveT(){ try { localStorage.setItem(KEY + "-t", String(tLeft)); } catch (e) {} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var LET = ["A","B","C","D"];
+
+/* ---------- audio ---------- */
+var token = 0, canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+var pref = {voice:"auto", rate:0.9, once:false}, played = {};
+try { var ps = localStorage.getItem("ecep-audio-pref"); if (ps) pref = Object.assign(pref, JSON.parse(ps)); } catch (e) {}
+function savePref(){ try { localStorage.setItem("ecep-audio-pref", JSON.stringify(pref)); } catch (e) {} }
+function enVoices(){
+  var vs = []; try { vs = window.speechSynthesis.getVoices(); } catch (e) {}
+  return vs.filter(function(v){ return /^en([-_]|$)/i.test(v.lang); });
+}
+function vScore(v){
+  var s = 0, n = v.name;
+  if (/natural|neural|online|premium|enhanced/i.test(n)) s += 60;
+  if (/google/i.test(n)) s += 35;
+  if (/^(samantha|ava|allison|serena|daniel|karen|moira|tessa|alex|aria|jenny|guy|davis|sonia|ryan)/i.test(n.replace(/^microsoft\s+/i, ""))) s += 25;
+  if (/en[-_]US/i.test(v.lang)) s += 12; else if (/en[-_](GB|AU|IE|ZA)/i.test(v.lang)) s += 6;
+  if (!v.localService) s += 5;
+  if (/espeak|compact|novelty|bad news|bubbles|cellos|zarvox|trinoids|whisper|wobble|boing|bells|organ|albert|fred|junior|kathy|ralph|superstar/i.test(n)) s -= 80;
+  return s;
+}
+function ranked(){ return enVoices().slice().sort(function(a, b){ return vScore(b) - vScore(a); }); }
+function pickVoices(){
+  var r = ranked(); if (!r.length) return [null, null];
+  var first = r[0], chosen = null;
+  if (pref.voice !== "auto") { chosen = r.filter(function(v){ return v.name === pref.voice; })[0] || null; }
+  if (chosen) return [chosen, chosen];
+  var second = r.filter(function(v){ return v !== first && v.lang === first.lang; })[0] || first;
+  return [first, second];
+}
+function buildPanel(){
+  var box = document.getElementById("vpBox"); if (!box || !canSpeak) return;
+  var r = ranked(), cur = pref.voice;
+  var h = '<div class="vp"><label for="voiceSel">Voz del audio</label><select id="voiceSel"><option value="auto">Automática (la mejor disponible)</option>';
+  r.forEach(function(v){ h += '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; });
+  h += '</select><label for="rateSel">Velocidad <b id="rateV">' + pref.rate.toFixed(2) + '×</b></label><input type="range" id="rateSel" min="0.6" max="1.2" step="0.05" value="' + pref.rate + '"><label class="chk" for="onceSel"><input type="checkbox" id="onceSel"' + (pref.once ? ' checked' : '') + '> Modo examen: escuchar cada audio una sola vez (como en la prueba real)</label><p class="vp-n">Si la voz suena robótica, elige otra de la lista. En Edge suelen estar las voces “Natural” y en Chrome las de Google; en iPhone y Mac, Samantha o Daniel.</p></div>';
+  box.innerHTML = h;
+  document.getElementById("voiceSel").addEventListener("change", function(){ pref.voice = this.value; savePref(); });
+  document.getElementById("onceSel").addEventListener("change", function(){ pref.once = this.checked; savePref(); if (!pref.once) { document.querySelectorAll("[data-play]").forEach(function(b){ b.disabled = false; }); } });
+  document.getElementById("rateSel").addEventListener("input", function(){ pref.rate = +this.value; document.getElementById("rateV").textContent = pref.rate.toFixed(2) + "×"; savePref(); });
+}
+function linesOf(g){
+  if (g.lines) return g.lines;
+  return (g.mono.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [g.mono]).map(function(t){ return ["Speaker", t.trim()]; });
+}
+function setStatus(id, txt){ var el = document.getElementById("st" + id); if (el) el.textContent = txt; }
+function stopAudio(){ token++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } document.querySelectorAll(".audio .st").forEach(function(e){ e.textContent = ""; }); }
+function playAudio(gi){
+  if (!canSpeak) return;
+  if (pref.once && played[gi]) return;
+  stopAudio();
+  played[gi] = true;
+  if (pref.once) { var pb = document.querySelector('[data-play="' + gi + '"]'); if (pb) pb.disabled = true; }
+  var my = token, ls = linesOf(GROUPS[gi]), names = [], i = 0, vs = pickVoices();
+  setStatus(gi, "Reproduciendo…");
+  function next(){
+    if (my !== token) return;
+    if (i >= ls.length) { setStatus(gi, "Audio terminado. Puedes volver a escucharlo."); return; }
+    var l = ls[i++], k = names.indexOf(l[0]); if (k < 0) { names.push(l[0]); k = names.length - 1; }
+    var u = new SpeechSynthesisUtterance(l[1]); u.lang = "en-US"; u.rate = pref.rate; u.volume = 1;
+    var v = vs[k % 2]; if (v) { u.voice = v; u.lang = v.lang; }
+    u.pitch = (names.length > 1 && vs[0] === vs[1]) ? (k % 2 ? 0.8 : 1.05) : 1;
+    u.onend = function(){ setTimeout(next, 450); };
+    u.onerror = function(ev){ if (my === token && ev.error !== "interrupted" && ev.error !== "canceled") setStatus(gi, "No se pudo reproducir el audio. Prueba otra voz."); };
+    try { window.speechSynthesis.speak(u); } catch (e) { setStatus(gi, "No se pudo reproducir el audio."); }
+  }
+  next();
+}
+function transcript(g){
+  if (g.lines) return g.lines.map(function(l){ return l[0] + ": " + l[1]; }).join("\n");
+  return g.mono;
+}
+
+/* ---------- render ---------- */
+var testEl = document.getElementById("test");
+function render(){
+  var html = "";
+  DOMS.forEach(function(d){
+    html += '<section class="dom"><div class="dom-h"><span class="code">Sección ' + d.n + '</span><h2>' + esc(d.name) + '</h2><p>' + esc(d.sub) + '</p></div>';
+    GROUPS.forEach(function(g, gi){
+      if (g.dom !== d.n) return;
+      html += '<div class="group">';
+      if (g.kind === "text") html += '<div class="stim"><h3>' + esc(g.title) + '</h3><p class="passage">' + esc(g.text) + '</p>' + (g.link ? '<p class="vp-n" id="lk' + gi + '" hidden><a href="' + g.link.url + '" target="_blank" rel="noopener">' + esc(g.link.label) + '</a></p>' : '') + '</div>';
+      if (g.kind === "audio") {
+        html += '<div class="stim"><h3>' + esc(g.title) + '</h3><div class="audio">';
+        if (canSpeak) html += '<button class="btn ghost" type="button" data-play="' + gi + '">▶ Escuchar audio</button><button class="btn ghost" type="button" data-stop="1">Detener</button>';
+        else html += '<span class="st">Tu navegador no puede reproducir audio. Lee la transcripción al finalizar.</span>';
+        html += '<span class="st" id="st' + gi + '" aria-live="polite"></span></div>';
+        if (g.link) html += '<p class="vp-n"><a href="' + g.link.url + '" target="_blank" rel="noopener">' + esc(g.link.label) + '</a></p>';
+        html += '<div class="tr" id="tr' + gi + '" hidden><b>Transcript</b><p class="passage">' + esc(transcript(g)) + '</p></div></div>';
+      }
+      if (g.kind === "none") html += '<div class="stim" style="padding:.6rem 1.2rem"><h3 style="margin:0">' + esc(g.title) + '</h3></div>';
+      g.items.forEach(function(q){
+        html += '<div class="q" id="q' + q.id + '"><p class="q-stem"><span class="q-n">' + q.id + '.</span><span>' + esc(q.stem) + '</span></p><div class="opts" role="radiogroup">';
+        q.opts.forEach(function(o, k){
+          html += '<label class="opt" data-k="' + k + '"><input type="radio" name="q' + q.id + '" value="' + k + '"><span class="k">' + LET[k] + '</span><span class="t">' + esc(o) + '</span></label>';
+        });
+        html += '</div><div class="exp" hidden></div></div>';
+      });
+      html += '</div>';
+    });
+    html += '</section>';
+  });
+  testEl.innerHTML = html;
+  ALL.forEach(function(q){
+    var a = answers[q.id];
+    if (a !== undefined) { var inp = testEl.querySelector('input[name="q' + q.id + '"][value="' + a + '"]'); if (inp) { inp.checked = true; inp.parentNode.classList.add("sel"); } }
+  });
+  updateProgress();
+}
+testEl.addEventListener("change", function(e){
+  var t = e.target; if (t.type !== "radio" || finished) return;
+  var id = +t.name.slice(1);
+  answers[id] = +t.value; save();
+  testEl.querySelectorAll('input[name="' + t.name + '"]').forEach(function(i){ i.parentNode.classList.toggle("sel", i.checked); });
+  updateProgress();
+});
+testEl.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-play")) playAudio(+b.getAttribute("data-play"));
+  if (b.hasAttribute("data-stop")) stopAudio();
+});
+
+var warnEl = document.getElementById("warn"), finishEl = document.getElementById("finish"), confirming = false;
+function updateProgress(){
+  var c = Object.keys(answers).length;
+  document.getElementById("progT").textContent = c + " de " + ALL.length + " respondidas";
+  document.getElementById("fill").style.width = (c / ALL.length * 100) + "%";
+  if (confirming) { confirming = false; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir"; }
+}
+finishEl.addEventListener("click", function(){
+  if (finished) { reset(); return; }
+  var missing = ALL.length - Object.keys(answers).length;
+  if (missing > 0 && !confirming) {
+    confirming = true; warnEl.hidden = false; warnEl.textContent = "Te faltan " + missing + ". ¿Corregir igual?";
+    finishEl.textContent = "Sí, corregir"; return;
+  }
+  finish();
+});
+
+function finish(){
+  finished = true; stopAudio(); stopTimer(); confirming = false; warnEl.hidden = true;
+  var score = 0, byDom = {};
+  DOMS.forEach(function(d){ byDom[d.n] = {ok:0, tot:0}; });
+  ALL.forEach(function(q){
+    var el = document.getElementById("q" + q.id), a = answers[q.id], right = a === q.correct;
+    byDom[q.dom].tot++; if (right) { score++; byDom[q.dom].ok++; }
+    el.classList.add(right ? "right" : "wrong");
+    el.querySelectorAll(".opt").forEach(function(o){
+      var k = +o.getAttribute("data-k"); o.querySelector("input").disabled = true;
+      if (k === q.correct) o.classList.add("ok"); else if (k === a) o.classList.add("no");
+    });
+    var ex = el.querySelector(".exp"); ex.hidden = false;
+    ex.innerHTML = (a === undefined ? "<b>Sin responder.</b> " : right ? "<b>Correcta.</b> " : "<b>Incorrecta.</b> ") + "La respuesta es " + LET[q.correct] + ". " + esc(q.exp);
+  });
+  GROUPS.forEach(function(g, gi){ var t = document.getElementById("tr" + gi); if (t) t.hidden = false; var l = document.getElementById("lk" + gi); if (l) l.hidden = false; });
+  testEl.classList.add("done");
+  var pct = Math.round(score / ALL.length * 100), h = '<div class="res" id="res"><h2>Resultado</h2><div class="big">' + score + ' <small>de ' + ALL.length + ' · ' + pct + '%</small></div>';
+  DOMS.forEach(function(d){
+    var r = byDom[d.n], p = Math.round(r.ok / r.tot * 100);
+    h += '<div class="dbar"><span>Sección ' + d.n + ' · ' + esc(d.name) + '</span><span>' + r.ok + '/' + r.tot + '</span><div class="tr2"><i style="width:' + p + '%"></i></div></div>';
+  });
+  h += '<p class="lead" style="margin-top:1rem">Revisa las explicaciones de cada pregunta y repasa primero el dominio con menor puntaje.</p><div class="actions"><button class="btn ghost" type="button" id="onlyWrong">Ver solo las incorrectas</button><button class="btn" type="button" id="again">Reiniciar la prueba</button></div></div>';
+  document.getElementById("resBox").innerHTML = h;
+  document.getElementById("onlyWrong").addEventListener("click", function(){
+    var on = document.body.classList.toggle("hide-right"); this.textContent = on ? "Ver todas las preguntas" : "Ver solo las incorrectas";
+  });
+  document.getElementById("again").addEventListener("click", reset);
+  finishEl.textContent = "Reiniciar";
+  document.getElementById("res").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function reset(){
+  stopAudio(); stopTimer(); tLeft = 9000; updTimer(); saveT(); played = {}; answers = {}; save(); finished = false; confirming = false;
+  document.body.classList.remove("hide-right"); testEl.classList.remove("done");
+  document.getElementById("resBox").innerHTML = ""; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir";
+  render(); window.scrollTo({top:0});
+}
+var tLeft = 9000, tInt = null, timerBtn = document.getElementById("timerBtn");
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function updTimer(){
+  var h = Math.floor(tLeft / 3600), m = Math.floor(tLeft % 3600 / 60), s = tLeft % 60;
+  timerBtn.textContent = (tInt ? "Pausar " : "Cronómetro ") + h + ":" + pad(m) + ":" + pad(s);
+}
+function stopTimer(){ if (tInt) { clearInterval(tInt); tInt = null; } updTimer(); }
+timerBtn.addEventListener("click", function(){
+  if (finished) return;
+  if (tInt) { stopTimer(); return; }
+  tInt = setInterval(function(){
+    tLeft--; updTimer(); saveT();
+    if (tLeft <= 0) { tLeft = 0; stopTimer(); timerBtn.textContent = "Tiempo cumplido"; if (!finished) finish(); }
+  }, 1000);
+  updTimer();
+});
+try { var st = parseInt(localStorage.getItem(KEY + "-t"), 10); if (st > 0 && st <= 9000) tLeft = st; } catch (e) {}
+updTimer();
+render();
+
+(function(){
+  var box = document.getElementById("saveBox");
+  box.innerHTML = '<div class="vp"><label>Guardar y retomar tu avance</label><p class="vp-n">Tus respuestas y el tiempo restante se guardan solos en este navegador, así que puedes cerrar y seguir después. Si cambias de dispositivo o de navegador, copia tu código y pégalo allá.</p><div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" type="button" id="cpCode">Copiar mi código de avance</button><button class="btn ghost" type="button" id="ldCode">Cargar un código</button></div><textarea id="codeBox" rows="3" hidden style="width:100%;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem" aria-label="Código de avance"></textarea><button class="btn" type="button" id="apCode" hidden>Aplicar código pegado</button><p class="vp-n" id="codeMsg" aria-live="polite"></p></div>';
+  var cb = document.getElementById("codeBox"), msg = document.getElementById("codeMsg"), ap = document.getElementById("apCode");
+  document.getElementById("cpCode").addEventListener("click", function(){
+    var code = ""; try { code = btoa(JSON.stringify({a:answers, t:tLeft})); } catch (e) {}
+    cb.hidden = false; ap.hidden = true; cb.value = code; cb.select();
+    var ok = false; try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = "Código copiado. Guárdalo en un lugar seguro (por ejemplo, en una nota)."; }, function(){ msg.textContent = "Selecciona el código de arriba y cópialo."; }); ok = true; } catch (e) {}
+    if (!ok) msg.textContent = "Selecciona el código de arriba y cópialo.";
+  });
+  document.getElementById("ldCode").addEventListener("click", function(){ cb.hidden = false; ap.hidden = false; cb.value = ""; cb.focus(); msg.textContent = "Pega aquí tu código y pulsa «Aplicar»."; });
+  ap.addEventListener("click", function(){
+    try {
+      var o = JSON.parse(atob(cb.value.trim()));
+      if (!o || typeof o.a !== "object") throw 0;
+      answers = o.a; if (o.t > 0 && o.t <= 9000) tLeft = o.t; save(); saveT(); stopTimer(); finished = false; testEl.classList.remove("done"); render(); updTimer();
+      msg.textContent = "Avance cargado: " + Object.keys(answers).length + " respuestas."; cb.hidden = true; ap.hidden = true;
+    } catch (e) { msg.textContent = "El código no es válido. Revisa que esté completo."; }
+  });
+})();
+
+if (canSpeak) { buildPanel(); try { window.speechSynthesis.addEventListener("voiceschanged", buildPanel); } catch (e) { window.speechSynthesis.onvoiceschanged = buildPanel; } }
+</script>
+
+</body>
+</html>
