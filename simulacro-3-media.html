@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Simulacro 3 ECEP Inglés Media</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column; sticky progress bar; domain sections with stimulus cards, then questions. */
+:root {
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #132033;
+  --muted: #566579;
+  --line: #d6dde7;
+  --accent: #1f5fbf;
+  --accent-soft: #e3edfb;
+  --good: #17744a;
+  --good-soft: #def3e8;
+  --bad: #b0322b;
+  --bad-soft: #fbe5e3;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+    --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+    --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1520; --surface: #172230; --ink: #e8eef6; --muted: #9aa9bb; --line: #2a3a4e;
+  --accent: #6ea6ff; --accent-soft: #1b2d4a; --good: #5fd39b; --good-soft: #15352a;
+  --bad: #ff8d84; --bad-soft: #3a1f1f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.top { padding: 2rem 0 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .8rem; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 1rem; max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .85rem; }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--line); margin: 1rem calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
+  padding: .6rem max(16px, env(safe-area-inset-right, 0px)) .6rem max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.prog { flex: 1 1 160px; min-width: 0; }
+.prog-t { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: .25rem; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+button { font: inherit; cursor: pointer; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .55rem 1.1rem; font-weight: 600; }
+:root[data-theme="dark"] .btn { color: #0b1420; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0b1420; } }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:focus-visible, .opt input:focus-visible + .k { outline: 3px solid var(--accent); outline-offset: 2px; }
+.warn { font-size: .85rem; color: var(--bad); }
+section.dom { margin-top: 2.5rem; }
+.dom-h { display: flex; flex-direction: column; gap: .15rem; margin-bottom: 1rem; }
+.dom-h .code { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.dom-h h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.dom-h p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.group { margin-bottom: 1.6rem; }
+.stim { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .8rem; }
+.stim h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 .5rem; }
+.stim .passage { font-family: var(--font-text); font-size: 1.05rem; line-height: 1.65; white-space: pre-line; margin: 0; max-width: 65ch; }
+.audio { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.audio .st { font-size: .88rem; color: var(--muted); }
+.tr { margin-top: .8rem; border-top: 1px dashed var(--line); padding-top: .7rem; }
+.tr .passage { font-size: .98rem; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .7rem; }
+.q-stem { display: flex; gap: .7rem; margin: 0 0 .7rem; font-weight: 500; }
+.q-stem span:last-child { white-space: pre-line; }
+.q-n { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; min-width: 1.8rem; }
+.opts { display: grid; gap: .4rem; }
+.opt { display: flex; gap: .7rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .k { flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.opt .t { min-width: 0; overflow-wrap: anywhere; }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .k { background: var(--accent); border-color: var(--accent); color: #fff; }
+.done .opt { cursor: default; }
+.done .opt:hover { border-color: var(--line); }
+.done .opt.sel { border-color: var(--line); background: transparent; }
+.done .opt.sel .k { background: transparent; color: var(--muted); border-color: var(--muted); }
+.done .opt.ok { border-color: var(--good); background: var(--good-soft); }
+.done .opt.ok .k { background: var(--good); border-color: var(--good); color: #fff; }
+.done .opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.done .opt.no .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+.exp { margin-top: .7rem; font-size: .92rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .6rem; }
+.exp b { color: var(--ink); }
+.res { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem; margin-top: 1.5rem; }
+.res h2 { font-family: var(--font-display); margin: 0 0 .2rem; font-size: 1.4rem; }
+.big { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.big small { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.dbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; margin-top: .9rem; font-size: .9rem; }
+.dbar .tr2 { grid-column: 1 / -1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.dbar .tr2 i { display: block; height: 100%; background: var(--accent); }
+.dbar span:last-of-type { font-variant-numeric: tabular-nums; font-weight: 600; }
+.res .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.hide-right .q.right { display: none; }
+.vp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; margin-top: 1.2rem; display: grid; gap: .4rem; }
+.vp label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.vp select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; min-width: 0; max-width: 100%; }
+.vp input[type=range] { width: 100%; accent-color: var(--accent); }
+.chk { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem !important; color: var(--ink) !important; font-weight: 500 !important; }
+.chk input { margin-top: .25rem; accent-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.vp-n { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); }
+.vp b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">ECEP · Inglés Educación Media · Nivel C1</div>
+    <h1>Simulacro 3 de excelencia: Inglés Media</h1>
+    <p class="lead">60 preguntas cerradas con la estructura de la forma oficial EM-I(20): 17 de listening (5 audios), 17 de reading (5 textos), 8 de Use of English y 18 de casos pedagógicos largos. Sigue el esquema de las pruebas oficiales 2020 y 2024 y los temas reportados en 2025, con temas nuevos y alternativas muy parecidas entre sí. Los textos y audios son redacciones propias; algunas cifras o citas son ficticias.</p>
+    <ul class="facts"><li>60 preguntas cerradas</li><li>17 de audio</li><li>2 h 30 min</li><li>Corrección al final</li></ul>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <div class="prog">
+        <div class="prog-t" id="progT">0 de 60 respondidas</div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </div>
+      <button class="btn ghost" id="timerBtn" type="button">Cronómetro 2:30:00</button>
+      <span class="warn" id="warn" hidden></span>
+      <button class="btn" id="finish" type="button">Finalizar y corregir</button>
+    </div>
+  </div>
+
+  <div id="saveBox"></div><div id="resBox"></div>
+  <div id="vpBox"></div>
+  <main id="test"></main>
+  <p class="note">Material de práctica original basado en los reportes de la prueba 2025 y en el análisis de pruebas anteriores. Las preguntas, textos y audios son redacciones propias; no son los de la prueba oficial y algunas cifras o estudios son ficticios. El audio usa la voz del navegador: si suena poco natural, cambia de voz, baja la velocidad o lee el transcript al finalizar.</p>
+</div>
+
+<script>
+var DOMS = [
+  {n:1, name:"Listening", sub:"Preguntas 1 a 17 · 5 audios (3 + 4 + 3 + 4 + 3 preguntas), como en la forma oficial EM-I(20). En la prueba real cada audio se escucha una sola vez"},
+  {n:2, name:"Reading", sub:"Preguntas 18 a 34 · 5 textos (4 + 4 + 2 + 4 + 3 preguntas): idea principal, propósito, destinatario, vocabulario, inferencia, skimming y scanning"},
+  {n:3, name:"Use of English", sub:"Preguntas 35 a 42 · Gramática y vocabulario en uso"},
+  {n:4, name:"Teaching and Learning Scenarios", sub:"Preguntas 43 a 60 · Casos de aula largos: lee el caso completo y compara con cuidado las alternativas"}
+];
+
+var GROUPS = [
+
+/* ================= LISTENING ================= */
+{dom:1, kind:"audio", title:"Listen to text N° 1 · Rooftop Bees (preguntas 1 a 3)", mono:"Cities are not usually thought of as good places for bees, but beekeepers in several capitals say the opposite. On the roofs of offices, hotels and even an opera house, hives are producing honey, and in some cities the harvest per hive is higher than in the countryside. The reason is variety. A farm may offer a single crop, while a city offers parks, balconies and street trees that flower at different times of the year. Pesticides are also used less in towns than on intensive farms. But experts urge caution. If too many hives are placed in one district, honeybees compete with wild pollinators such as bumblebees, which have fewer flowers to feed on. Beekeeping is fashionable, says one ecologist, but it is not conservation unless the whole ecosystem benefits. The best way to help pollinators, she argues, is much simpler: plant more flowers and mow less grass.",
+ qs:[
+ ["According to the audio, why can urban hives produce more honey than rural ones?","Cities offer a wider variety of flowers throughout the year and use fewer pesticides.",["Cities are warmer, so bees can remain active for more months of the year.","Bees in cities fly shorter distances because hives are placed near parks.","Roof hives are protected from predators and from extreme weather."],"Detalle de causa: ‘The reason is variety’ + ‘pesticides are also used less’. Trampa: las otras causas son plausibles pero no aparecen en el audio."],
+ ["What do the experts caution against, according to the audio?","Placing too many hives in one district, which can leave wild pollinators with fewer flowers",["Using pesticides on rooftop plants, which can poison the honeybees of the city","Planting too many flowers on balconies, which attracts more insects than the city can support","Selling honey produced in the city without quality controls, which can damage its reputation"],"Detalle de advertencia: ‘If too many hives are placed in one district, honeybees compete with wild pollinators’. Trampa: las otras advertencias son plausibles pero no se mencionan."],
+ ["Which of the following corresponds to an opinion expressed by the ecologist?","Keeping bees is not real conservation unless the whole ecosystem benefits.",["Honeybees should be removed from all city rooftops and replaced by wild species.","Wild pollinators are more valuable to ecosystems than honeybees will ever be.","Honey production is the main goal of urban beekeeping in most large cities."],"Opinión: ‘it is not conservation unless the whole ecosystem benefits’. Trampa: las otras opciones atribuyen posturas extremas que ella no sostiene."]
+ ]},
+
+{dom:1, kind:"audio", title:"Listen to text N° 2 · Working from Home (preguntas 4 a 7)",
+ lines:[["Presenter","Good afternoon. Today’s topic is remote work, which millions of people adopted during the pandemic and many now refuse to give up. With me are Dr Elena Ortiz, an occupational psychologist, and Martin Lang, a human resources manager. Dr Ortiz, what does the research say?"],["Dr Ortiz","Broadly, that people value the flexibility. But the picture is mixed. Surveys show that workers who stay at home full time report more isolation, and many find it hard to switch off in the evening."],["Mr Lang","In my company we see higher productivity on individual tasks, I am happy to say. What suffers is collaboration. New employees especially need to learn by watching colleagues, and that is hard on a screen."],["Presenter","So is the solution a hybrid model?"],["Dr Ortiz","I would say it is the most promising option, though not a perfect one. It only works if managers set clear rules about when people are expected to be online. Otherwise, the flexibility becomes pressure."],["Mr Lang","I agree. Personally, I think the office will survive, but it will become a place we visit to meet people, not to answer emails."],["Presenter","Thank you both."]],
+ qs:[
+ ["Which of the following corresponds to an opinion (not a reported fact) expressed by one of the guests?","The office will become a place to meet people instead of a place to answer emails.",["Workers who stay at home full time report more isolation than office workers.","Remote work improves collaboration among colleagues in most companies.","Many people adopted remote work during the pandemic and now refuse to give it up."],"Opinión: la predicción personal sobre el futuro de la oficina (‘I think…’). Trampa: las otras tres son hechos reportados o afirmaciones que ningún invitado sostiene."],
+ ["How does Dr Ortiz feel about the hybrid model?","She considers it promising as long as managers set clear rules.",["She believes it solves the problem of isolation completely.","She rejects it because it creates pressure on workers.","She prefers that everybody works from home full time."],"Actitud: ‘the most promising option, though not a perfect one’ + condición (reglas claras). Trampa: ‘solves completely’ y ‘rejects’ son extremos."],
+ ["According to Mr Lang, what suffers when people work from home?","Collaboration, especially for new employees",["Productivity on individual tasks","Communication by email with clients","The loyalty of experienced employees"],"Trampa: él dice que la productividad individual sube; lo que sufre es la colaboración (‘new employees… learn by watching colleagues’)."],
+ ["What does Dr Ortiz mean by saying that many workers find it hard to “switch off in the evening”?","They find it difficult to stop thinking about work and relax.",["They forget to turn off their computers when they finish working.","They cannot sleep because their homes are noisy in the evening.","They feel lonely because their colleagues leave the video call."],"Modismo: ‘switch off’ = desconectarse mentalmente. Trampa: la lectura literal (apagar computadores)."]
+ ]},
+
+{dom:1, kind:"audio", title:"Listen to text N° 3 · Dark Skies (preguntas 8 a 10)", mono:"In northern Chile, the Atacama Desert offers some of the clearest skies on Earth. Its altitude, extreme dryness and distance from big cities mean that astronomers can observe the stars on more than three hundred nights a year. For that reason, several of the world’s largest telescopes have been built there, and a new generation of observatories is under construction. But the sky is not as safe as it looks. Light pollution from mining operations and growing towns is spreading, and astronomers are also worried about the increasing number of satellites crossing their images. To protect the darkness, Chile introduced regulations to limit the light that outdoor lamps send upwards, and some tourism companies now offer astro-tourism tours in which visitors learn about the sky from local guides. According to one astronomer, the region is a natural laboratory, but it is also a fragile one. If nothing is done, he warns, the stars will be hard to see in a generation.",
+ qs:[
+ ["Which of the following represents the main idea of the text?","The Atacama sky is ideal for astronomy, but its darkness needs protection.",["The Atacama Desert is the place with the largest telescopes in the world.","Astro-tourism is one of the most serious threats to the sky of northern Chile.","Satellites will soon make astronomy impossible in Chile."],"Idea principal: ventaja (cielo claro) + amenaza (contaminación lumínica, satélites) + medidas. Trampa: cada distractor toma un detalle y lo convierte en tesis."],
+ ["In the audio, the word “fragile” is closest in meaning to","Easily damaged",["Extremely dry","Very valuable","Difficult to reach"],"Vocabulario en contexto: ‘fragile’ = fácil de dañar; en el audio se asocia a la amenaza de perder el cielo oscuro."],
+ ["In the audio, the expression “natural laboratory” refers to","A place where nature can be studied in conditions that are hard to find elsewhere",["A building where scientists carry out experiments on plants under controlled conditions","A region where scientific experiments harm the environment and its wildlife","A place owned by astronomers and closed to visitors and to tourism companies"],"Expresión figurada: el desierto funciona como laboratorio por sus condiciones únicas. Trampa: tomarla de forma literal."]
+ ]},
+
+{dom:1, kind:"audio", title:"Listen to text N° 4 · Phone-free School (preguntas 11 a 14)", mono:"A school in the north of England has reported a surprising result after banning mobile phones for a full year. Headteacher Ruth Calder says break-time conversations have come back to life, and reports of online bullying during the school day have fallen by almost a third. The ban, which applies to all pupils aged eleven to sixteen, requires phones to be handed in at registration and returned at the end of the day. Parents were divided. My daughter says she misses her music, but she is sleeping better, said one mother. Others worry about emergencies. The school replied that any pupil can use the office phone at any time. Researchers caution that the evidence is limited, since the school also introduced a new sports programme in the same year. It is hard to say which change made the difference, said Dr Alan Pryce of the University of Leeds. But the results are encouraging, and other schools are asking us for advice. Ms Calder is cautious too. We are not saying that technology is the enemy, she said. We are saying that its use needs to be taught, not just tolerated.",
+ qs:[
+ ["How did the parents react to the ban, according to the audio?","Some noticed benefits, while others were worried about not being able to reach their children.",["Most of them rejected the ban because their children missed listening to music.","Almost all of them supported the ban because they saw improvements in their children’s sleep.","Most of them wanted the school to return the phones to pupils in case of emergencies."],"Detalle: ‘Parents were divided’. Trampa: citar solo una opinión (la de la madre) y generalizarla."],
+ ["What result of the ban is reported in the audio?","Reports of online bullying during the school day fell by almost a third.",["Reports of online bullying during the school day fell by almost a half.","Pupils’ exam results rose by almost a third in a single year.","Absences from school fell by almost a quarter during the year."],"Scanning de cifras: ‘almost a third’. Trampa: cambiar el número (half), el resultado (exam results) o el dato (absences)."],
+ ["Which of the following corresponds to an opinion expressed by Dr Pryce?","The results are encouraging.",["The school introduced a new sports programme in the same year.","Other schools are asking the researchers for advice.","Phones are returned to pupils at the end of the day."],"Opinión: ‘the results are encouraging’ (juicio de valor). Las otras opciones son hechos."],
+ ["Why do the researchers caution that the evidence is limited?","Because another change took place in the same year, so the effect of the ban cannot be isolated.",["Because the ban applied only to some of the pupils in the school, so the comparison was unfair.","Because the school did not record the number of bullying reports before and after the ban.","Because the parents of the pupils disagreed with the ban and some refused to take part."],"Razón de la cautela: ‘the school also introduced a new sports programme’. Trampa: las demás son razones plausibles pero inexistentes en el audio."]
+ ]},
+
+{dom:1, kind:"audio", title:"Listen to text N° 5 · Valparaíso (preguntas 15 a 17)", mono:"Welcome to Valparaíso, a port city built on more than forty hills, where colourful houses climb steep slopes above the Pacific. Our walk begins at Plaza Sotomayor, near the old naval headquarters, and continues to the Ascensor El Peral, one of the funiculars that carry residents and visitors uphill; some are more than a hundred years old. From Cerro Alegre and Cerro Concepción, you can see the bay and the cranes of the port, and you will find cafés, galleries and many of the murals that make the city famous. Part of the historic quarter was declared a World Heritage Site by UNESCO in two thousand and three, and the area is protected for its unusual architecture, which blends European styles with local materials such as corrugated iron. Both hills are quiet in the morning, but on the thirty-first of December the city is crowded: visitors gather along the coast to watch the New Year fireworks over the bay, one of the biggest displays in South America.",
+ qs:[
+ ["Which sequence of places does the walking tour follow?","Plaza Sotomayor, Ascensor El Peral, Cerro Alegre and Cerro Concepción",["Ascensor El Peral, Plaza Sotomayor, Cerro Concepción and Cerro Alegre","Plaza Sotomayor, Cerro Alegre, Ascensor El Peral and the naval headquarters","The naval headquarters, Cerro Concepción, Ascensor El Peral and Plaza Sotomayor"],"Secuencia: anota el orden mientras escuchas. Trampa: las alternativas usan los mismos lugares en otro orden; la sede naval solo sirve de referencia (‘near’)."],
+ ["According to the audio, why is the historic quarter protected?","Because of its unusual architecture, which blends European styles with local materials",["Because it is the oldest port on the Pacific coast of South America and the first to receive European ships","Because its funiculars are more than a hundred years old and still carry visitors uphill","Because its murals are the biggest in the country and attract artists from abroad"],"Razón: ‘protected for its unusual architecture’. Trampa de verdad parcial: los funiculares de más de cien años sí se mencionan, pero no como razón de la protección."],
+ ["According to the audio, what happens on the thirty-first of December?","Visitors gather along the coast to watch fireworks over the bay.",["Visitors climb the hills to see the sunrise over the Pacific.","Residents celebrate the anniversary of the World Heritage declaration.","The funiculars carry visitors free of charge until midnight."],"Detalle: ‘on the thirty-first of December… New Year fireworks over the bay’. Las otras opciones no se mencionan."]
+ ]},
+
+/* ================= READING ================= */
+{dom:2, kind:"text", title:"Read the following text and answer questions 18 to 21.",
+ text:"Five days of work, two of rest: the pattern is so familiar that it seems natural. Yet it is barely a century old. It took shape in the nineteen-twenties, when Henry Ford’s factories in the United States cut the working week to five days, convinced that rested workers would buy more cars and make fewer mistakes. More recently, a similar experiment was carried out. In 2022, sixty-one companies in the United Kingdom agreed to pay their employees the same salary for a four-day week, and researchers from Cambridge and Boston College followed them for six months. At the end of the trial, fifty-six of the companies decided to continue, and staff reported less burnout and fewer days of sick leave. Sceptics point out that many of the firms were small, office-based and already convinced of the idea; the results might be very different in hospitals or factories, where staff cannot simply do the same work in less time. There is also a difference in substance. Ford’s reform was imposed by one employer to boost consumption, whereas today’s trials are driven by workers who want a better balance between work and life. Comparisons with the past are therefore imperfect. What the trial shows is not that every employer should adopt the same schedule, but that the length of the working week, like many things that seem natural, is a choice and not a law of nature.",
+ qs:[
+ ["According to the text, how many of the companies that took part in the trial decided to continue with the four-day week?","Fifty-six",["Sixty-one","Six","Sixteen"],"Scanning de cifras: ‘fifty-six of the companies decided to continue’. Trampa: 61 es el total de empresas y 6 es la duración en meses."],
+ ["According to the text, what do Ford’s reform and the current trials have in common?","Both reduced the number of days that people work in a week.",["Both were imposed by employers to increase consumption.","Both were driven by workers who wanted a better work-life balance.","Both were studied by researchers from universities."],"Comparación: lo común es la reducción de días de trabajo. Trampa: cada distractor es verdadero solo para uno de los dos casos (Ford o los ensayos actuales)."],
+ ["In the text, the word “sceptics” is closest in meaning to","Doubters",["Supporters","Researchers","Managers"],"Vocabulario en contexto: ‘sceptics’ = quienes dudan. Trampa: ‘supporters’ es lo contrario; el texto habla de dudas sobre el alcance de los resultados."],
+ ["What is the communicative purpose of the text?","To inform about the origin of the five-day week and about a recent trial of a four-day week",["To narrate the life of Henry Ford and his influence on the way modern factories organise the working week","To persuade employers to adopt a four-day week immediately, whatever the sector in which they work","To warn that a four-day week reduces the productivity of companies and increases sick leave"],"Propósito comunicativo: informa y compara; concluye con una idea matizada (‘a choice and not a law of nature’), sin persuadir ni advertir."]
+ ]},
+
+{dom:2, kind:"text", title:"Read the following text and answer questions 22 to 25.",
+ text:"For decades, the hillside neighbourhoods of Medellín, in Colombia, were among the most isolated parts of the city. Residents who lived on the steep slopes could spend more than an hour on a bus to reach their workplaces in the valley, and violence made the trip riskier still. Many of them left home before sunrise and returned after dark, so they had little time for school, family or leisure. In 2004 the city opened its first cable car line, called Metrocable, which connected the poorest districts to the metro system. A journey that used to take over an hour was reduced to about fifteen minutes. The project was not only about transport. Around the stations, the city built libraries, schools and public squares, so that new infrastructure also brought new places to gather. Later, the city added outdoor escalators in one of the steepest neighbourhoods, Comuna 13, which allow residents to climb the equivalent of a twenty-eight-storey building in a few minutes. Visitors now come to see the murals and the escalators, and some residents have opened cafés and tour businesses. Not everyone is satisfied: some local people complain that rents have risen and that tourists treat their homes as a spectacle. City officials say the programme has been copied by other Latin American cities, though they admit that the cable cars were expensive to build and that maintaining them requires constant investment. “The first thing we wanted was dignity,” said an official involved in the programme. “Mobility was only the road to get there.”",
+ qs:[
+ ["What is the main topic of the text?","How transport projects in Medellín were used to connect and improve isolated neighbourhoods",["How violence in Medellín was reduced by police programmes and by the involvement of local communities","How tourism has become the main economic activity of Comuna 13 and of the whole city","How the metro system of Medellín was designed, built and expanded over several decades"],"Tema principal: el texto abarca cable cars, escalatores, espacios públicos y efectos. Trampa: los distractores toman solo un aspecto (violencia, turismo, metro)."],
+ ["What did the city build around the cable car stations?","Libraries, schools and public squares",["Cafés, murals and tour businesses","Metro lines and bus terminals","Housing blocks for people who lived on the hills"],"Detalle del párrafo: ‘libraries, schools and public squares’. Trampa: cafés y negocios turísticos los abrieron los vecinos más tarde."],
+ ["According to the text, what does the official want to stress?","That giving dignity to residents was the main goal, and transport was only a means to achieve it",["That improving mobility was the main goal, and dignity was a result that nobody expected","That residents asked for the escalators because they wanted more tourists to visit the area","That the programme was designed mainly to reduce the price of housing in the hills"],"Intención de la cita: ‘Mobility was only the road to get there’. Trampa: la segunda opción invierte la relación entre fin (dignidad) y medio (movilidad)."],
+ ["In the text, the word “spectacle” is closest in meaning to","Show",["Danger","Business","Problem"],"Vocabulario en contexto: ‘spectacle’ = espectáculo; los vecinos se quejan de que los turistas miran sus casas como un show."]
+ ]},
+
+{dom:2, kind:"text", title:"Read the following text and answer questions 26 and 27.",
+ text:"1. Parents should be asking a simple question of their children’s schools: does homework actually help?\n2. The evidence is weaker than most families assume. A review of more than a hundred studies found that homework has a modest benefit for secondary students but very little for primary pupils, and that the benefit disappears when assignments exceed about two hours a night. Yet in many schools primary children are still given long tasks that parents must supervise, and teachers report that marking them takes time that could be used to prepare lessons.\n3. This week, the Ministry of Education published new guidelines on homework. Schools will be required to publish a homework policy stating the maximum time that each grade may be asked to spend on assignments, and to review it every year with parents and teachers. Teachers will be asked to prefer short tasks that practise what was taught in class over long projects that depend on family resources.\n4. The guidelines also remove homework from weekends in primary schools, so that children have time to play and rest.\n5. It is a sensible step. For too long, schools have been allowed to set tasks without asking what they achieve. Children, and their families, have been paying the price.",
+ qs:[
+ ["How will the new guidelines issued by the Ministry of Education affect schools?","They will have to publish a homework policy with a maximum time for each grade and review it every year.",["They will have to eliminate homework in all the grades of primary and secondary school.","They will have to ask parents to supervise the homework that primary children receive.","They will receive new funds to organise supervised study after the school day."],"Detalle del párrafo 3: política publicada, tiempo máximo por curso y revisión anual. Trampa: ‘eliminate in all grades’ exagera (solo se quitan las tareas de fin de semana en primaria)."],
+ ["Who is this text most probably addressed to?","Parents",["Primary school teachers","Ministry officials","School principals"],"Destinatario: la primera frase interpela a los padres (‘Parents should be asking…’). Trampa: los profesores son mencionados, pero no son los destinatarios de la pregunta inicial."]
+ ]},
+
+{dom:2, kind:"text", title:"Read the following text and answer questions 28 to 31.",
+ text:"1. Electric bikes were the stars of this year’s trade fair in Frankfurt, where more than a hundred brands showed new models designed for commuters. The name of the game is range, weight and price: lighter frames, batteries that last longer, and models under two thousand euros.\n\n2. The Veloce C5, from an Italian maker, is a fifth-generation commuter model that weighs 14.8 kilos, three kilos less than its predecessor, thanks to a carbon frame. Its battery offers up to 120 kilometres of range and can be removed for charging at the office. It will be in shops in March, with a price of 2,490 euros.\n\n3. Danish company Nordik is going in a different direction. Its new Flow model, available from May, has an aluminium frame and a belt drive instead of a chain, which means no oil and almost no maintenance. The battery gives 80 kilometres of range, less than the Veloce, but the price is 1,690 euros.\n\n4. Still a concept at this stage, the Cordillera Trek, from a Chilean start-up, has a cargo rack and a solar panel built into its rear light that adds about ten kilometres of range per day in sunny weather. It is designed for hilly cities, with a 500-watt motor, and the company expects to start production next year. The handlebar display is minimal: it shows only speed and battery level, and the rest of the information is sent to the rider’s phone.",
+ qs:[
+ ["What is the purpose of paragraph four?","To describe a concept model that is not yet on sale",["To compare the battery range of the three models presented","To criticize the minimal display of the Cordillera Trek","To announce that production of the Cordillera Trek has started"],"Propósito del párrafo: describe un modelo conceptual (‘still a concept’, ‘expects to start production next year’). Trampa: ‘production has started’ contradice el texto."],
+ ["According to the text, which of the following is true about the three brands mentioned in it?","They are examples of companies presenting new models with different priorities.",["They are the best-selling electric bike brands in Europe.","They are recognized as the makers of the most expensive models at the fair.","They all offer models with a range of more than a hundred kilometres."],"Verdad sobre las tres marcas: cada una presenta algo distinto (peso, mantenimiento, energía solar). Trampa: ‘best-selling’ y ‘most expensive’ no se dicen."],
+ ["According to the text, what do the Veloce C5 and the Nordik Flow have in common?","Both will be on sale by May at the latest.",["Both have a battery with a range of more than 100 kilometres.","Both cost less than two thousand euros.","Both have a carbon frame."],"Scanning: Veloce llega en marzo y Nordik está disponible desde mayo. Trampa: el rango de 120 km, el precio bajo y el cuadro de carbono son verdad de solo una marca."],
+ ["What is the meaning of the expression “the name of the game” in the context of the text?","The most important factors",["The newest products","The main competitors","The cheapest features"],"Expresión: ‘the name of the game’ = lo que realmente importa. El texto lo desarrolla con ‘range, weight and price’."]
+ ]},
+
+{dom:2, kind:"text", title:"Read the following text and answer questions 32 to 34.",
+ text:"Libraries are often described as quiet places full of old books. That description misses what they have become. In many cities, the public library is now the only place where anyone can use a computer for free, learn a language, get help with a tax form or simply sit down without being asked to buy something. In an age of rising prices and shrinking public spaces, that is no small thing. In small towns, where bookshops are scarce and internet connections are slow, the library is often the only door to information. Yet library budgets are among the first to be cut when councils look for savings. This year alone, one in ten branches in the region has reduced its opening hours, and the pay of staff, who are the custodians of this public service, has hardly kept pace with inflation. The saving is scant: libraries typically account for less than one per cent of local spending. It is a modest sum to pay for a service that reaches people of every age and income. Those who defend cuts say that books are now online and that technology has made buildings unnecessary. They are wrong. A screen can deliver a text; it cannot deliver a librarian, a quiet table or a place to meet neighbours. If we care about education and community, we should defend our libraries, not cut them back.",
+ qs:[
+ ["What is the communicative purpose of the text?","To persuade readers to defend public libraries",["To inform readers about the budgets of the libraries of the region","To describe the services that public libraries offer to citizens","To narrate how libraries have changed since the arrival of the internet"],"Propósito: persuadir. Marcas: ‘They are wrong’, ‘we should defend our libraries’. Trampa: informa y describe en parte, pero la intención global es convencer."],
+ ["In the text, the word “custodians” is closest in meaning to","People responsible for looking after something valuable",["Readers who borrow books regularly","Officials who decide how much money libraries receive","Volunteers who donate books to the public collection"],"Vocabulario en contexto: ‘custodians’ = guardianes, responsables de cuidar. Trampa: un distractor típico asocia ‘custodian’ con ‘conserje’; aquí se usa en sentido figurado (cuidar un servicio público)."],
+ ["In the text, the word “scant” is closest in meaning to","Minimal",["Unfair","Obvious","Doubtful"],"Vocabulario en contexto: ‘scant’ = muy escaso. El texto lo aclara después: ‘less than one per cent of local spending’, ‘a modest sum’."]
+ ]},
+
+/* ================= USE OF ENGLISH ================= */
+{dom:3, kind:"none", title:"Use of English", qs:[
+ ["Which of the following sentences paraphrases the statement below?\n“No other student in the class is as tall as Pablo.”","Pablo is the tallest student in the class.",["Pablo is the most tall student in the class.","Pablo is taller than some of the students in the class.","Pablo is the more tall of the students in the class."],"Superlativo de adjetivo corto: the tallest. ‘most tall’ y ‘the more tall’ son formas incorrectas. Trampa: ‘taller than some of the students’ es verdad pero no equivale a ‘nadie es tan alto como Pablo’; la paráfrasis exacta es el superlativo ‘the tallest’."],
+ ["In the sentence “She is a remarkably talented violinist”, the words “remarkably” and “talented” are classified, respectively, as","an adverb and an adjective",["an adjective and an adverb","an adverb and a noun","an adjective and an adjective"],"Partes de la oración: ‘remarkably’ (adverbio) modifica al adjetivo ‘talented’, que a su vez modifica al sustantivo ‘violinist’. Trampa: terminación -ly y -ed pueden confundir."],
+ ["She plays the piano ______. She actually plays ______ than her teacher.","well / better",["good / better","well / more well","good / more good"],"‘well’ es el adverbio de ‘good’; su comparativo irregular es ‘better’. Trampa: usar el adjetivo ‘good’ para modificar un verbo y formar comparativos regulares con ‘more’."],
+ ["Because of the storm, the football match was ______ until next Saturday.","put off",["called up","put away","turned down"],"‘put off’ = posponer (hay una nueva fecha: ‘until next Saturday’). ‘call up’ = llamar por teléfono; ‘put away’ = guardar; ‘turn down’ = rechazar."],
+ ["We cannot start the experiment ______ the teacher gives us permission.","until",["meanwhile","instead","although"],"Conector temporal: ‘until’ = hasta que. ‘meanwhile’ e ‘instead’ son adverbios conectores (no introducen cláusula); ‘although’ expresa contraste y no tiene sentido aquí."],
+ ["Which of the following sentences is an example of the causative form?","I had my car repaired yesterday.",["I had a car accident yesterday.","I had repaired my car before the accident.","I have been repairing my car all week."],"Causativa: have + objeto + participio (alguien hace algo por nosotros). Las demás opciones usan ‘have’ como verbo principal o auxiliar (accidente, past perfect, present perfect continuous)."],
+ ["He takes ______ his father: they have the same laugh and the same bad temper.","after",["up","in","over"],"‘take after’ = parecerse a un familiar. ‘take up’ = empezar una actividad; ‘take in’ = engañar/absorber; ‘take over’ = asumir el control."],
+ ["If I ______ more time yesterday, I would have finished the report.","had had",["have had","would have","had"],"Tercer condicional: If + past perfect (had had), would have + participio. Trampa: ‘had’ solo sería un past simple (condicional irreal presente)."]
+]},
+
+/* ================= TEACHING ================= */
+{dom:4, kind:"none", title:"Teaching and Learning Scenarios · Lee cada caso completo antes de responder", qs:[
+ ["A 9th-grade teacher is working with her students on the topic “jobs of the future”. The objective of the unit is “to identify the general idea of a text”. Her students have already practised reading for details and tend to read every word of a text, so they take a long time to finish and lose interest. Today she has prepared a set of short articles and only has twenty minutes available. Which of the following activities is consistent with the objective of the unit?","Students skim each article and choose, from a list, the title that best expresses what the whole text is about.",["Students read each article and answer questions about the figures, dates and names that appear in it.","Students read an article and rewrite its final paragraph from the point of view of one of the people mentioned.","Students read an article and use their dictionaries to write a glossary of the ten most difficult words in it."],"Idea general = skimming. Trampa: la opción de cifras, fechas y nombres es scanning (dato específico); reescribir y hacer glosarios cambian la meta a escritura o vocabulario."],
+ ["A teacher gives her 10th graders three printed texts without titles: a recipe, an advertisement and a news report. She asks the students to look at each text for about thirty seconds, observing the layout, the headings and the first lines, and then to decide what type of text it is and what it is probably about, in order to get a general idea of each one. Afterwards, students compare their answers in pairs and explain the clues that helped them. What kind of reading technique does the teacher promote with this task?","Skimming",["Scanning","Intensive reading","Decoding"],"Skimming = lectura rápida para captar el tema y el tipo de texto. Trampa: scanning busca un dato concreto; la lectura intensiva exige lectura detallada; decoding se centra en descifrar palabras."],
+ ["Mr. Rivas teaches 12th graders in Punta Arenas. Six of his students have won a scholarship to spend three weeks in a high school in Canada, where they will have to attend classes, give short presentations and live with host families, all in English. They are nervous because, in Chile, their English classes have focused on translating texts and doing grammar exercises, and they rarely have the opportunity to speak. Mr. Rivas wants to adapt his lessons in the months before the trip. Considering the situation, which of the following represents a correct strategy to help his students?","To use class time for authentic input and real interaction, such as listening to Canadian teenagers’ videos, discussing them in pairs and giving short presentations to the class",["To increase the number of translation exercises about school vocabulary so that students can understand their lessons in Canada","To design weekly written grammar tests to check that students know the rules used in Canadian classrooms","To provide a list of useful expressions that students have to memorize in order to use them during the trip"],"Enfoque orientado al uso real de la L2: input auténtico e interacción. Trampa: traducir, rendir pruebas de gramática o memorizar listas no preparan para usar el idioma en la comunicación real."],
+ ["An 11th-grade teacher asks her students to record a two-minute talk about a book. Next, in pairs, students watch their partner’s video and complete a rubric with levels for content, vocabulary and pronunciation, adding one suggestion. Finally, each student watches his or her own video again and writes two personal goals for the next talk. The teacher does not grade any of these steps. Which statement correctly describes the assessment practices used in this activity?","Peer assessment takes place when students evaluate their partner’s video, and self-assessment takes place when they watch their own video and write goals.",["Both stages are peer assessment, because in both stages students apply the criteria of the rubric without the teacher’s intervention.","Self-assessment takes place when students complete the rubric for their partner, and peer assessment takes place when the teacher reads the goals that each student writes.","Both stages are self-assessment, because students assess the talks without receiving a mark from the teacher."],"Peer = evalúan el trabajo de un compañero; self = evalúan el propio. Trampa: la tercera opción invierte los términos; las otras generalizan los dos tipos como uno solo."],
+ ["Mrs. Vera’s 10th graders can understand the words in audio texts, but they ignore how the speakers feel. She has an audio of a customer who calls a company to complain about a delayed delivery. The learning objective is “to identify speakers’ attitude and feelings in oral texts”. She starts the lesson by showing, with examples, that the sentence “Oh, great.” can express annoyance or delight depending on the intonation used. Which strategy can she include in her lesson to achieve the objective?","Students listen to short phone-call extracts and decide whether each speaker sounds annoyed, calm or pleased, justifying their choice with the tone of voice.",["Students read the transcript of the whole call and list the adjectives that describe the customer, and then compare their lists in pairs.","Students listen to the first sentence of the call and predict how the conversation will end, explaining which words helped them to make their prediction.","Students listen to the call and repeat each sentence of the customer, imitating the pronunciation and the rhythm of the speaker as closely as possible."],"Alineación con el objetivo: identificar actitud y sentimientos mediante la entonación. Trampa: las otras tareas trabajan datos específicos, predicción o pronunciación."],
+ ["A teacher asks 11th graders to read the first page of a short story in which the main character packs a suitcase in silence, leaves her keys on the table and does not look back at the house. The text never says why she is leaving. Students have to explain, with evidence from the text, why they think she is leaving and how she feels. Which reading skill is mainly involved in this activity?","Inferring",["Scanning","Skimming","Paraphrasing"],"Inferir = deducir información no explícita a partir de pistas del texto. Trampa: scanning/skimming buscan datos o idea general explícitos; parafrasear solo reformula lo ya dicho."],
+ ["Mr. Lagos wants to develop reading skills in his 10th graders. He gives them a text about the history of the bicycle, asks them to read it in silence and then to answer eight multiple-choice questions. The students seem confused: many of them do not know words such as “chain” and “pedal”, they cannot imagine what the text is about, and several leave the questions unanswered. As a result, the teacher cannot check their comprehension. What was wrong with the teacher’s plan to develop reading skills?","He did not include pre-reading activities to activate prior knowledge and prepare key vocabulary.",["He gave the questions before the text instead of after it, so students read only to find answers.","He chose a topic that was not interesting for students of that age.","He did not allow enough time for the students to read the text a second time."],"Falta de pre-reading (activar conocimientos previos y preparar vocabulario clave): error metodológico clásico. Trampa: otras causas plausibles que el caso no menciona."],
+ ["During a fluency-oriented discussion, a 10th grader says: “I am agree with Pablo because pollution is dangerous.” The teacher knows that this error is frequent in her class and does not want to interrupt the discussion. Which of the following would be a correct strategy to help her students overcome the error?","To react naturally by repeating the idea with the correct form (“Oh, you agree with Pablo…”) and to plan a short focus on the structure later",["To stop the activity and ask the student to repeat the sentence correctly three times before continuing","To tell the student, at the end of the lesson and in front of the group, that his sentence was incorrect and write the right form on the board","To note the error during the discussion and mark it as a mistake in the next written test of the unit"],"Corrección en actividad de fluidez: recast natural + foco posterior. Trampa: interrumpir, corregir públicamente o desviar la atención de la clase rompe el flujo y afecta la confianza."],
+ ["A 12th-grade teacher has just corrected her students’ written reports on a science fair. She has noticed that many students make the same errors: “depend of”, “explain me the problem”, “make the homework” and “discuss about”. These errors do not prevent understanding, but they are frequent. In a communicative language teaching context, which of the following would be the correct strategy to help students become aware of these errors through collaborative noticing and avoid them in the future?","To select anonymous sentences from the reports and have small groups analyse and correct them, followed by new writing opportunities where the forms are needed",["To return the reports with all the errors underlined and ask students to correct them at home before the next lesson, handing in a second version","To write the correct forms on the board and ask students to copy them in their notebooks as mistakes to avoid, repeating them aloud","To return the reports with the errors underlined and a lower mark, so that students avoid repeating them in future reports"],"Enfoque comunicativo: análisis colaborativo de errores anónimos + nuevas oportunidades de uso. Trampa: subrayar, copiar o evaluar en una prueba no promueve la toma de conciencia ni la práctica comunicativa."],
+ ["Mrs. Campos’s unit objective is “to express opinions in short texts using linkers and modal verbs”. During the unit she explained and exemplified linkers such as however, therefore and although, and modal verbs such as should, must and might. Students have already completed gap-fill exercises and sentence-combining tasks, and she wants to move from controlled to free written production at the end of the unit. Which assessment activity can she include at the end of the unit?","Students write a 100-word paragraph giving their opinion on whether schools should start later, using linkers and modal verbs they studied.",["Students complete a short text with the correct linkers, choosing them from a box, and then check their answers with a partner.","Students listen to a debate and tick the linkers and modal verbs that they hear, and then compare their lists with a classmate.","Students rewrite five given sentences adding a linker and a modal verb to express an opinion, and then compare them with a classmate."],"Coherencia entre objetivo (expresar opiniones por escrito) y evaluación: producción escrita libre. Trampa: completar, marcar al escuchar o emparejar son tareas controladas o receptivas."],
+ ["A teacher wants her 11th graders to collect evidence of their progress in writing throughout the semester so that they can reflect on their improvement, choose their best pieces of work and set goals for the following term. She also wants to use this evidence to discuss progress individually with each student. Which of the following instruments is the most appropriate?","A portfolio",["An achievement test","A rubric","A checklist"],"Portafolio = colección de evidencias del proceso con reflexión y metas. Trampa: una rúbrica o una lista de cotejo sirven para evaluar un producto, pero no reúnen la evidencia del progreso."],
+ ["Mr. Soto’s 9th graders hand in a first draft of an argumentative essay. During the weekend he reads the drafts and writes short comments on each one: one strength and two specific suggestions. He returns the drafts without a grade and gives one lesson for students to revise their texts using his comments. Only the final version will be graded. Which feature makes this feedback effective?","It gives students the opportunity to use the comments to improve their work before the final grade.",["It includes a grade, so that students know their standing before the final version.","It points out every error in the draft so that students can correct them without thinking.","It is addressed to the whole class and not to each student individually."],"Feedback efectivo: específico, con fortalezas y sugerencias, y utilizable antes de la nota final. Las otras opciones contradicen el caso (comentario oral, positivos omitidos, retraso)."],
+ ["The objective of a lesson in an 11th-grade class is “to identify the sequence of steps in written instructional texts”. The teacher has already presented the words first, then, after that and finally in a short text about making a sandwich. Students have identified these words in a model text. Which activity would be consistent for checking the achievement of the objective at the end of the lesson?","Students read a recipe whose steps are in jumbled order and number them correctly, underlining the words that helped them.",["Students write their own recipe for their favourite dish using words that indicate sequence.","Students listen to a cooking programme and write the names of the ingredients that are mentioned.","Students read a recipe and answer true/false questions about the ingredients and the utensils that it mentions."],"Objetivo de lectura (identificar la secuencia en un texto escrito): ordenar pasos y subrayar conectores. Trampa: escribir una receta es producción; escuchar o emparejar ingredientes cambia la destreza o el contenido."],
+ ["Miss Romo is preparing an instrument to check her students’ ability to show understanding of explicit information in short oral texts. She has chosen several announcements recorded at an airport that students will listen to twice in a two-minute audio. Which of the following would be a coherent indicator of achievement of this objective?","Completing a table with flight numbers, gates and times mentioned in the announcements",["Summarizing in writing the reasons why flights are usually delayed in airports","Writing an announcement about a delayed flight for a fictional airport, using expressions from the unit","Recognizing the pronunciation of letters and numbers in English when they are spelled aloud"],"Indicador coherente: identifica información explícita (números, puertas, horas) del audio. Trampa: opinar o escribir cambian la destreza; reconocer pronunciación no es comprender información."],
+ ["Mr. Peña returns the marks of the oral presentations in the last lesson of the semester with a short comment written individually on each student’s sheet: “Needs to speak more naturally. 4.8”. The presentations took place in March and the next oral task will be in the following semester. Which of the following is one of the drawbacks of Mr. Peña’s feedback?","It was too general and came too late for students to use it in their next task.",["It compared students with one another instead of using the criteria of the task.","It was given in front of the whole class, which affected the students’ motivation.","It focused only on grammar mistakes and avoided any comment on fluency."],"Feedback poco útil: general (‘more naturally’) y tardío (meses después). Trampa: las demás opciones contradicen el caso (fue individual, escrito y trataba de fluidez)."],
+ ["The objective of a lesson in a 9th-grade class is “to identify expressions of future plans in audio texts about holidays”. Mrs. Pacheco’s students tend to get anxious if they do not understand all the words in an audio text, and previous activities were guided (recognizing key vocabulary). Which activity can she include at the end of the lesson to check if students have achieved the objective?","Students listen to a conversation between friends planning a trip and complete a table with who will do what and when, noting the expressions used.",["Students read the script of two short dialogues about weekend plans and underline the expressions the speakers use to refer to what they will do.","Students listen to a text about places to visit and rank the destinations from the most to the least attractive, comparing their ranking with a partner.","Students listen to a short text about holiday plans and answer orally which city each person will visit."],"Alineación: el objetivo es identificar expresiones de planes en audios. Trampa: leer el script cambia la destreza (reading); ordenar destinos es opinión; escribir la postal es producción."],
+ ["The objective of a unit for 10th graders is “to express oneself orally in short dialogues, asking for and giving advice about everyday problems”. Students will role-play a conversation between a friend who has a problem and a friend who gives advice, and the teacher is designing the rubric. Which of the following would be a coherent performance indicator for the rubric?","Students ask for advice about a problem and give recommendations using expressions such as “you should” and “why don’t you”.",["Students describe a personal problem in a written paragraph using vocabulary from the unit and expressions of feelings.","Students identify the advice given in a recorded conversation about everyday problems, completing a chart with the recommendations.","Students role-play a conversation in which a friend invites another to a party and the other accepts or declines."],"Indicador coherente: verbos de la meta (pedir y dar consejos), destreza oral y funciones del lenguaje. Trampa: escribir o identificar consejos en una grabación cambia la destreza; hablar de ‘un buen consejero’ cambia la función."],
+ ["A 9th-grade teacher writes the following feedback on a student’s class assignment: “Dear Camila, well done! You are a very talented student and I am proud of your effort. Keep going like this. You get a 6.2 for this work.” Considering the situation described, which of the following corresponds to the type of feedback given to this student?","One that praises the learner as a person and informs the mark of the assignment, but gives no information about how to improve the task",["One that identifies the strengths and weaknesses of the assignment and suggests specific next steps to improve it","One that corrects the language mistakes of the assignment without any praise, to avoid inflating the learner’s marks","One that compares the student’s performance with the rest of the class and motivates her to keep a high mark"],"Feedback centrado en la persona y en la nota, sin información sobre la tarea: elogio general + calificación. Trampa: las otras opciones describen feedback informativo, correctivo o comparativo, que el comentario no contiene."]
+]}
+];
+
+var ALL = [], n = 0;
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+GROUPS.forEach(function(g){
+  g.items = g.qs.map(function(q){
+    n++;
+    var r = rng(n * 6151 + 29), opts = [q[1]].concat(q[2]);
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+    var item = {id:n, dom:g.dom, stem:q[0], opts:opts, correct:opts.indexOf(q[1]), exp:q[3]};
+    ALL.push(item); return item;
+  });
+});
+
+var KEY = "ecep-media-simulacro3-v1";
+var answers = {}, finished = false;
+try { var s = localStorage.getItem(KEY); if (s) answers = JSON.parse(s) || {}; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+function saveT(){ try { localStorage.setItem(KEY + "-t", String(tLeft)); } catch (e) {} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var LET = ["A","B","C","D"];
+
+/* ---------- audio ---------- */
+var token = 0, canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+var pref = {voice:"auto", rate:0.9, once:false}, played = {};
+try { var ps = localStorage.getItem("ecep-audio-pref"); if (ps) pref = Object.assign(pref, JSON.parse(ps)); } catch (e) {}
+function savePref(){ try { localStorage.setItem("ecep-audio-pref", JSON.stringify(pref)); } catch (e) {} }
+function enVoices(){
+  var vs = []; try { vs = window.speechSynthesis.getVoices(); } catch (e) {}
+  return vs.filter(function(v){ return /^en([-_]|$)/i.test(v.lang); });
+}
+function vScore(v){
+  var s = 0, n = v.name;
+  if (/natural|neural|online|premium|enhanced/i.test(n)) s += 60;
+  if (/google/i.test(n)) s += 35;
+  if (/^(samantha|ava|allison|serena|daniel|karen|moira|tessa|alex|aria|jenny|guy|davis|sonia|ryan)/i.test(n.replace(/^microsoft\s+/i, ""))) s += 25;
+  if (/en[-_]US/i.test(v.lang)) s += 12; else if (/en[-_](GB|AU|IE|ZA)/i.test(v.lang)) s += 6;
+  if (!v.localService) s += 5;
+  if (/espeak|compact|novelty|bad news|bubbles|cellos|zarvox|trinoids|whisper|wobble|boing|bells|organ|albert|fred|junior|kathy|ralph|superstar/i.test(n)) s -= 80;
+  return s;
+}
+function ranked(){ return enVoices().slice().sort(function(a, b){ return vScore(b) - vScore(a); }); }
+function pickVoices(){
+  var r = ranked(); if (!r.length) return [null, null];
+  var first = r[0], chosen = null;
+  if (pref.voice !== "auto") { chosen = r.filter(function(v){ return v.name === pref.voice; })[0] || null; }
+  if (chosen) return [chosen, chosen];
+  var second = r.filter(function(v){ return v !== first && v.lang === first.lang; })[0] || first;
+  return [first, second];
+}
+function buildPanel(){
+  var box = document.getElementById("vpBox"); if (!box || !canSpeak) return;
+  var r = ranked(), cur = pref.voice;
+  var h = '<div class="vp"><label for="voiceSel">Voz del audio</label><select id="voiceSel"><option value="auto">Automática (la mejor disponible)</option>';
+  r.forEach(function(v){ h += '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; });
+  h += '</select><label for="rateSel">Velocidad <b id="rateV">' + pref.rate.toFixed(2) + '×</b></label><input type="range" id="rateSel" min="0.6" max="1.2" step="0.05" value="' + pref.rate + '"><label class="chk" for="onceSel"><input type="checkbox" id="onceSel"' + (pref.once ? ' checked' : '') + '> Modo examen: escuchar cada audio una sola vez (como en la prueba real)</label><p class="vp-n">Si la voz suena robótica, elige otra de la lista. En Edge suelen estar las voces “Natural” y en Chrome las de Google; en iPhone y Mac, Samantha o Daniel.</p></div>';
+  box.innerHTML = h;
+  document.getElementById("voiceSel").addEventListener("change", function(){ pref.voice = this.value; savePref(); });
+  document.getElementById("onceSel").addEventListener("change", function(){ pref.once = this.checked; savePref(); if (!pref.once) { document.querySelectorAll("[data-play]").forEach(function(b){ b.disabled = false; }); } });
+  document.getElementById("rateSel").addEventListener("input", function(){ pref.rate = +this.value; document.getElementById("rateV").textContent = pref.rate.toFixed(2) + "×"; savePref(); });
+}
+function linesOf(g){
+  if (g.lines) return g.lines;
+  return (g.mono.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [g.mono]).map(function(t){ return ["Speaker", t.trim()]; });
+}
+function setStatus(id, txt){ var el = document.getElementById("st" + id); if (el) el.textContent = txt; }
+function stopAudio(){ token++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } document.querySelectorAll(".audio .st").forEach(function(e){ e.textContent = ""; }); }
+function playAudio(gi){
+  if (!canSpeak) return;
+  if (pref.once && played[gi]) return;
+  stopAudio();
+  played[gi] = true;
+  if (pref.once) { var pb = document.querySelector('[data-play="' + gi + '"]'); if (pb) pb.disabled = true; }
+  var my = token, ls = linesOf(GROUPS[gi]), names = [], i = 0, vs = pickVoices();
+  setStatus(gi, "Reproduciendo…");
+  function next(){
+    if (my !== token) return;
+    if (i >= ls.length) { setStatus(gi, "Audio terminado. Puedes volver a escucharlo."); return; }
+    var l = ls[i++], k = names.indexOf(l[0]); if (k < 0) { names.push(l[0]); k = names.length - 1; }
+    var u = new SpeechSynthesisUtterance(l[1]); u.lang = "en-US"; u.rate = pref.rate; u.volume = 1;
+    var v = vs[k % 2]; if (v) { u.voice = v; u.lang = v.lang; }
+    u.pitch = (names.length > 1 && vs[0] === vs[1]) ? (k % 2 ? 0.8 : 1.05) : 1;
+    u.onend = function(){ setTimeout(next, 450); };
+    u.onerror = function(ev){ if (my === token && ev.error !== "interrupted" && ev.error !== "canceled") setStatus(gi, "No se pudo reproducir el audio. Prueba otra voz."); };
+    try { window.speechSynthesis.speak(u); } catch (e) { setStatus(gi, "No se pudo reproducir el audio."); }
+  }
+  next();
+}
+function transcript(g){
+  if (g.lines) return g.lines.map(function(l){ return l[0] + ": " + l[1]; }).join("\n");
+  return g.mono;
+}
+
+/* ---------- render ---------- */
+var testEl = document.getElementById("test");
+function render(){
+  var html = "";
+  DOMS.forEach(function(d){
+    html += '<section class="dom"><div class="dom-h"><span class="code">Sección ' + d.n + '</span><h2>' + esc(d.name) + '</h2><p>' + esc(d.sub) + '</p></div>';
+    GROUPS.forEach(function(g, gi){
+      if (g.dom !== d.n) return;
+      html += '<div class="group">';
+      if (g.kind === "text") html += '<div class="stim"><h3>' + esc(g.title) + '</h3><p class="passage">' + esc(g.text) + '</p>' + (g.link ? '<p class="vp-n" id="lk' + gi + '" hidden><a href="' + g.link.url + '" target="_blank" rel="noopener">' + esc(g.link.label) + '</a></p>' : '') + '</div>';
+      if (g.kind === "audio") {
+        html += '<div class="stim"><h3>' + esc(g.title) + '</h3><div class="audio">';
+        if (canSpeak) html += '<button class="btn ghost" type="button" data-play="' + gi + '">▶ Escuchar audio</button><button class="btn ghost" type="button" data-stop="1">Detener</button>';
+        else html += '<span class="st">Tu navegador no puede reproducir audio. Lee la transcripción al finalizar.</span>';
+        html += '<span class="st" id="st' + gi + '" aria-live="polite"></span></div>';
+        if (g.link) html += '<p class="vp-n"><a href="' + g.link.url + '" target="_blank" rel="noopener">' + esc(g.link.label) + '</a></p>';
+        html += '<div class="tr" id="tr' + gi + '" hidden><b>Transcript</b><p class="passage">' + esc(transcript(g)) + '</p></div></div>';
+      }
+      if (g.kind === "none") html += '<div class="stim" style="padding:.6rem 1.2rem"><h3 style="margin:0">' + esc(g.title) + '</h3></div>';
+      g.items.forEach(function(q){
+        html += '<div class="q" id="q' + q.id + '"><p class="q-stem"><span class="q-n">' + q.id + '.</span><span>' + esc(q.stem) + '</span></p><div class="opts" role="radiogroup">';
+        q.opts.forEach(function(o, k){
+          html += '<label class="opt" data-k="' + k + '"><input type="radio" name="q' + q.id + '" value="' + k + '"><span class="k">' + LET[k] + '</span><span class="t">' + esc(o) + '</span></label>';
+        });
+        html += '</div><div class="exp" hidden></div></div>';
+      });
+      html += '</div>';
+    });
+    html += '</section>';
+  });
+  testEl.innerHTML = html;
+  ALL.forEach(function(q){
+    var a = answers[q.id];
+    if (a !== undefined) { var inp = testEl.querySelector('input[name="q' + q.id + '"][value="' + a + '"]'); if (inp) { inp.checked = true; inp.parentNode.classList.add("sel"); } }
+  });
+  updateProgress();
+}
+testEl.addEventListener("change", function(e){
+  var t = e.target; if (t.type !== "radio" || finished) return;
+  var id = +t.name.slice(1);
+  answers[id] = +t.value; save();
+  testEl.querySelectorAll('input[name="' + t.name + '"]').forEach(function(i){ i.parentNode.classList.toggle("sel", i.checked); });
+  updateProgress();
+});
+testEl.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-play")) playAudio(+b.getAttribute("data-play"));
+  if (b.hasAttribute("data-stop")) stopAudio();
+});
+
+var warnEl = document.getElementById("warn"), finishEl = document.getElementById("finish"), confirming = false;
+function updateProgress(){
+  var c = Object.keys(answers).length;
+  document.getElementById("progT").textContent = c + " de " + ALL.length + " respondidas";
+  document.getElementById("fill").style.width = (c / ALL.length * 100) + "%";
+  if (confirming) { confirming = false; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir"; }
+}
+finishEl.addEventListener("click", function(){
+  if (finished) { reset(); return; }
+  var missing = ALL.length - Object.keys(answers).length;
+  if (missing > 0 && !confirming) {
+    confirming = true; warnEl.hidden = false; warnEl.textContent = "Te faltan " + missing + ". ¿Corregir igual?";
+    finishEl.textContent = "Sí, corregir"; return;
+  }
+  finish();
+});
+
+function finish(){
+  finished = true; stopAudio(); stopTimer(); confirming = false; warnEl.hidden = true;
+  var score = 0, byDom = {};
+  DOMS.forEach(function(d){ byDom[d.n] = {ok:0, tot:0}; });
+  ALL.forEach(function(q){
+    var el = document.getElementById("q" + q.id), a = answers[q.id], right = a === q.correct;
+    byDom[q.dom].tot++; if (right) { score++; byDom[q.dom].ok++; }
+    el.classList.add(right ? "right" : "wrong");
+    el.querySelectorAll(".opt").forEach(function(o){
+      var k = +o.getAttribute("data-k"); o.querySelector("input").disabled = true;
+      if (k === q.correct) o.classList.add("ok"); else if (k === a) o.classList.add("no");
+    });
+    var ex = el.querySelector(".exp"); ex.hidden = false;
+    ex.innerHTML = (a === undefined ? "<b>Sin responder.</b> " : right ? "<b>Correcta.</b> " : "<b>Incorrecta.</b> ") + "La respuesta es " + LET[q.correct] + ". " + esc(q.exp);
+  });
+  GROUPS.forEach(function(g, gi){ var t = document.getElementById("tr" + gi); if (t) t.hidden = false; var l = document.getElementById("lk" + gi); if (l) l.hidden = false; });
+  testEl.classList.add("done");
+  var pct = Math.round(score / ALL.length * 100), h = '<div class="res" id="res"><h2>Resultado</h2><div class="big">' + score + ' <small>de ' + ALL.length + ' · ' + pct + '%</small></div>';
+  DOMS.forEach(function(d){
+    var r = byDom[d.n], p = Math.round(r.ok / r.tot * 100);
+    h += '<div class="dbar"><span>Sección ' + d.n + ' · ' + esc(d.name) + '</span><span>' + r.ok + '/' + r.tot + '</span><div class="tr2"><i style="width:' + p + '%"></i></div></div>';
+  });
+  h += '<p class="lead" style="margin-top:1rem">Revisa las explicaciones de cada pregunta y repasa primero el dominio con menor puntaje.</p><div class="actions"><button class="btn ghost" type="button" id="onlyWrong">Ver solo las incorrectas</button><button class="btn" type="button" id="again">Reiniciar la prueba</button></div></div>';
+  document.getElementById("resBox").innerHTML = h;
+  document.getElementById("onlyWrong").addEventListener("click", function(){
+    var on = document.body.classList.toggle("hide-right"); this.textContent = on ? "Ver todas las preguntas" : "Ver solo las incorrectas";
+  });
+  document.getElementById("again").addEventListener("click", reset);
+  finishEl.textContent = "Reiniciar";
+  document.getElementById("res").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function reset(){
+  stopAudio(); stopTimer(); tLeft = 9000; updTimer(); saveT(); played = {}; answers = {}; save(); finished = false; confirming = false;
+  document.body.classList.remove("hide-right"); testEl.classList.remove("done");
+  document.getElementById("resBox").innerHTML = ""; warnEl.hidden = true; finishEl.textContent = "Finalizar y corregir";
+  render(); window.scrollTo({top:0});
+}
+var tLeft = 9000, tInt = null, timerBtn = document.getElementById("timerBtn");
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function updTimer(){
+  var h = Math.floor(tLeft / 3600), m = Math.floor(tLeft % 3600 / 60), s = tLeft % 60;
+  timerBtn.textContent = (tInt ? "Pausar " : "Cronómetro ") + h + ":" + pad(m) + ":" + pad(s);
+}
+function stopTimer(){ if (tInt) { clearInterval(tInt); tInt = null; } updTimer(); }
+timerBtn.addEventListener("click", function(){
+  if (finished) return;
+  if (tInt) { stopTimer(); return; }
+  tInt = setInterval(function(){
+    tLeft--; updTimer(); saveT();
+    if (tLeft <= 0) { tLeft = 0; stopTimer(); timerBtn.textContent = "Tiempo cumplido"; if (!finished) finish(); }
+  }, 1000);
+  updTimer();
+});
+try { var st = parseInt(localStorage.getItem(KEY + "-t"), 10); if (st > 0 && st <= 9000) tLeft = st; } catch (e) {}
+updTimer();
+render();
+
+(function(){
+  var box = document.getElementById("saveBox");
+  box.innerHTML = '<div class="vp"><label>Guardar y retomar tu avance</label><p class="vp-n">Tus respuestas y el tiempo restante se guardan solos en este navegador, así que puedes cerrar y seguir después. Si cambias de dispositivo o de navegador, copia tu código y pégalo allá.</p><div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" type="button" id="cpCode">Copiar mi código de avance</button><button class="btn ghost" type="button" id="ldCode">Cargar un código</button></div><textarea id="codeBox" rows="3" hidden style="width:100%;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem" aria-label="Código de avance"></textarea><button class="btn" type="button" id="apCode" hidden>Aplicar código pegado</button><p class="vp-n" id="codeMsg" aria-live="polite"></p></div>';
+  var cb = document.getElementById("codeBox"), msg = document.getElementById("codeMsg"), ap = document.getElementById("apCode");
+  document.getElementById("cpCode").addEventListener("click", function(){
+    var code = ""; try { code = btoa(JSON.stringify({a:answers, t:tLeft})); } catch (e) {}
+    cb.hidden = false; ap.hidden = true; cb.value = code; cb.select();
+    var ok = false; try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = "Código copiado. Guárdalo en un lugar seguro (por ejemplo, en una nota)."; }, function(){ msg.textContent = "Selecciona el código de arriba y cópialo."; }); ok = true; } catch (e) {}
+    if (!ok) msg.textContent = "Selecciona el código de arriba y cópialo.";
+  });
+  document.getElementById("ldCode").addEventListener("click", function(){ cb.hidden = false; ap.hidden = false; cb.value = ""; cb.focus(); msg.textContent = "Pega aquí tu código y pulsa «Aplicar»."; });
+  ap.addEventListener("click", function(){
+    try {
+      var o = JSON.parse(atob(cb.value.trim()));
+      if (!o || typeof o.a !== "object") throw 0;
+      answers = o.a; if (o.t > 0 && o.t <= 9000) tLeft = o.t; save(); saveT(); stopTimer(); finished = false; testEl.classList.remove("done"); render(); updTimer();
+      msg.textContent = "Avance cargado: " + Object.keys(answers).length + " respuestas."; cb.hidden = true; ap.hidden = true;
+    } catch (e) { msg.textContent = "El código no es válido. Revisa que esté completo."; }
+  });
+})();
+
+if (canSpeak) { buildPanel(); try { window.speechSynthesis.addEventListener("voiceschanged", buildPanel); } catch (e) { window.speechSynthesis.onvoiceschanged = buildPanel; } }
+</script>
+
+</body>
+</html>
